@@ -189,22 +189,22 @@ h2{font-size:clamp(30px,4vw,54px);max-width:22ch}
 
 <!-- 3 TRAJECTORIES -->
 <style>
-.tri{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(60px,7vw,110px);padding-top:clamp(56px,8vh,90px)}
+.tri{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(56px,6vw,96px);padding-top:clamp(10px,2vh,24px)}
 .tri svg.lk{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}
-.lk .ar{fill:none;stroke:var(--yel);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:var(--L);stroke-dashoffset:var(--L);transition:stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1)}
+.lk .ar{fill:none;stroke:var(--yel);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:var(--L);stroke-dashoffset:var(--L);transition:stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1)}
 .lk.on .ar{stroke-dashoffset:0}.lk.on .ar:nth-of-type(2){transition-delay:.3s}.lk.on .ar:nth-of-type(3){transition-delay:.6s}
 .lk .hd{fill:var(--yel);opacity:0;transition:opacity .5s 1.1s}.lk.on .hd{opacity:1}
 .lk .dot{fill:#fff;filter:drop-shadow(0 0 8px #fecc02) drop-shadow(0 0 18px #fecc02);opacity:0;transition:opacity .5s}
 .tri.go.mv .dot{opacity:1}
-.tk2{border-radius:16px;padding:clamp(14px,1.6vw,22px);min-height:clamp(160px,22vh,210px);opacity:0;transform:translateY(60px);transition:opacity .9s,transform 1.1s cubic-bezier(.2,.9,.25,1.15),box-shadow .4s;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.tk2{border-radius:18px;padding:clamp(20px,2.2vw,32px);min-height:clamp(240px,34vh,330px);opacity:0;transform:translateY(60px);transition:opacity .9s,transform 1.1s cubic-bezier(.2,.9,.25,1.15),box-shadow .4s;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
 .live .tk2{opacity:1;transform:none}.live .tk2:nth-of-type(2){transition-delay:.15s}.live .tk2:nth-of-type(3){transition-delay:.3s}
 .tk2.here{transform:translateY(-8px);box-shadow:0 0 0 3px #fff,0 0 50px rgba(254,204,2,.5),0 30px 60px -30px rgba(0,0,0,.8)}
 .tk2.k1{background:linear-gradient(160deg,#ffd83a,#fecc02 60%,#e8b800);color:#021a33}
 .tk2.k2{background:linear-gradient(160deg,#1a86c9,#006aa7 60%,#00578b);color:#fff}
 .tk2.k3{background:linear-gradient(160deg,#0f3866,#0a2a4f);color:#fff;box-shadow:inset 0 0 0 2px rgba(254,204,2,.6),0 30px 60px -30px rgba(0,0,0,.8)}
-.tk2 b{font:800 clamp(17px,1.6vw,22px)/1 "Inter Tight",Inter,sans-serif;letter-spacing:.02em}
-.tk2 h3{font-size:clamp(19px,1.8vw,25px);margin:12px 0 8px}
-.tk2 p{font-size:clamp(14px,1.2vw,17px);opacity:.85}
+.tk2 b{font:800 clamp(19px,1.9vw,27px)/1.1 "Inter Tight",Inter,sans-serif;letter-spacing:.02em}
+.tk2 h3{font-size:clamp(22px,2.3vw,32px);margin:16px 0 12px}
+.tk2 p{font-size:clamp(16px,1.5vw,21px);opacity:.9;line-height:1.45}
 .tcap{margin-top:clamp(14px,2.4vh,24px);font:600 clamp(16px,1.5vw,20px)/1.4 "Inter Tight",Inter,sans-serif}
 .tcap em{font-style:normal;color:var(--yel)}
 .opp{margin-top:clamp(14px,2.6vh,26px)}.opp .ot{font:700 12px Inter;letter-spacing:.1em;color:var(--yel)}
@@ -259,7 +259,7 @@ h2{font-size:clamp(30px,4vw,54px);max-width:22ch}
    <div class="row" data-b="2"><div class="it r">Captured regulation and concentrated decision-making</div><div class="vs"><i>→</i></div><div class="it g">Parliaments, courts, auditors and human rights institutions</div></div>
    <div class="row" data-b="3"><div class="it r">Unequal access to institutions and public resources</div><div class="vs"><i>→</i></div><div class="it g">Civil society, independent media and responsible businesses</div></div>
   </div>
-  <div data-b="4" style="transform:none;filter:none"><div class="qs"><span>Who decides?</span><span>Who can influence those decisions?</span><span>Who holds decision-makers to account?</span></div></div>
+  <div data-b="4" style="transform:none;filter:none"><div class="qs"><span>Who decides?</span><span>Who can influence those decisions?</span><span>Who holds them accountable?</span></div></div>
  </div>
 </div>
 </section>
@@ -320,7 +320,7 @@ h2{font-size:clamp(30px,4vw,54px);max-width:22ch}
 </style>
 <section class="scene" id="s-film" style="--n:2" data-t="Staying engaged">
 <div class="stage">
- <div class="head"><p class="kick">ASPIRE Arab States Partnership for Inclusive Rights in Elections / 2014–2026</p><h2>The power of staying engaged</h2><div class="lgs" style="justify-content:center;margin-top:12px;position:static"><img class="lo" src="logo-undp.svg" alt="UNDP" style="height:48px"><img class="lo" src="logo-sweden.svg" alt="Sweden Sverige" style="height:30px"></div></div>
+ <div class="head"><p class="kick">ASPIRE Arab States Partnership for Inclusive Rights in Elections / 2014–2026</p><h2>The power of staying engaged</h2></div>
  <div class="film" id="film"><video id="vid" src="aspire.mp4" poster="poster.jpg" preload="metadata" playsinline></video><button class="play" id="play" aria-label="Play film"><span class="pft">PLAY FILM</span><svg viewBox="0 0 40 40"><path d="M13 9l18 11-18 11z" fill="#021a33"/></svg></button></div>
  <div class="fbot"><div class="yr" id="yr">2014</div><div><div class="tl" id="tl"><div class="ax"></div><div class="fx"></div></div></div></div>
 </div>
@@ -411,7 +411,7 @@ h2{font-size:clamp(30px,4vw,54px);max-width:22ch}
 <style>
 .xr .lgs{min-height:64px;margin-bottom:14px}
 .xr h3{font-size:clamp(21px,2vw,28px);margin-bottom:10px}
-.xr .big{font:800 clamp(30px,3.4vw,50px)/1.05 "Inter Tight",Inter,sans-serif;color:var(--yel);letter-spacing:-.02em;margin-bottom:12px}
+.xr .big{font:700 clamp(19px,1.7vw,24px)/1.2 "Inter Tight",Inter,sans-serif;color:var(--yel);letter-spacing:-.02em;margin-bottom:12px}
 .xr p{color:#d7e2ee;font-size:clamp(15px,1.25vw,17px)}
 </style>
 <section class="scene" style="--n:3" data-t="Cross-regional value">
@@ -473,7 +473,7 @@ h2{font-size:clamp(30px,4vw,54px);max-width:22ch}
  <div class="body">
   <div class="dirs">
    <div class="left" data-b="0"><div><h3>Connected, accountable institutions</h3><span class=lgs style=margin-top:8px><img class="lo" src="logo-arabembs.svg" alt="ArabEMBs" style="height:30px"><img class="lo" src="logo-las.svg" alt="LAS" style="height:30px"><img class="lo" src="logo-annhri.svg" alt="ANNHRI" style="height:30px"></span></div><span class="fr">Build on ArabEMBs, LAS and ANNHRI; connect institutions with municipalities and communities.</span><svg viewBox="0 0 40 20"><path d="M2 10h34M28 3l8 7-8 7"/></svg><span class="to"><em>Aim: accountable governance and inclusive recovery.</em></span></div>
-   <div class="left" data-b="1"><div><h3>Women’s leadership and influence</h3><span class=lgs style=margin-top:8px><img class="lo" src="logo-wla.svg" alt="Women’s Leadership Academy" style="height:34px"></span></div><span class="fr">Proposed Levant Academy in Jordan, alumnae-led national adaptations and youth networks that connect young people with institutions.</span><svg viewBox="0 0 40 20"><path d="M2 10h34M28 3l8 7-8 7"/></svg><span class="to"><em>Aim: greater influence in public decision-making.</em></span></div>
+   <div class="left" data-b="1"><div><h3>Intergenerational leadership and influence</h3><span class=lgs style=margin-top:8px><img class="lo" src="logo-wla.svg" alt="Women’s Leadership Academy" style="height:34px"></span></div><span class="fr">Proposed Levant Academy in Jordan, alumnae-led national adaptations and youth networks that connect young people with institutions.</span><svg viewBox="0 0 40 20"><path d="M2 10h34M28 3l8 7-8 7"/></svg><span class="to"><em>Aim: greater influence in public decision-making.</em></span></div>
    <div class="left" data-b="2"><div><h3>Evidence for prevention and policy</h3></div><span class="fr">eMonitor++: online analysis and ACLED conflict-event data. Network of universities: comparable evidence on online violence.</span><svg viewBox="0 0 40 20"><path d="M2 10h34M28 3l8 7-8 7"/></svg><span class="to"><em>Aim: risk-informed development, prevention and response.</em></span></div>
    <div class="left" data-b="3"><div><h3>Democratic governance in the AI era</h3></div><span class="fr">Institutional digital readiness and capacity building. Strengthen responsible AI adoption, information integrity and institutional safeguards.</span><svg viewBox="0 0 40 20"><path d="M2 10h34M28 3l8 7-8 7"/></svg><span class="to"><em>Aim: resilient institutions and protected rights.</em></span></div>
   </div>
@@ -572,23 +572,21 @@ addEventListener('keydown',e=>{if(e.target.closest('input,textarea,video'))retur
 
 /* trajectories: two-way links between all three boxes + a country dot hopping between them */
 {const tri=$('#tri'),g=$('#lkg'),dot=$('#tdot'),lk=$('#lk'),tj=$('#s-traj');const K=$$('.tk2',tri);let P={};
- const head=(x,y,a)=>`<path class="hd" d="M-9 -6 L3 0 L-9 6z" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(1)})"/>`;
+ const head=(x,y,a)=>`<path class="hd" d="M-13 -9 L4 0 L-13 9z" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(1)})"/>`;
  const lay=()=>{if(innerWidth<=860)return;const r=i=>({l:K[i].offsetLeft,t:K[i].offsetTop,w:K[i].offsetWidth,h:K[i].offsetHeight});const A=r(0),B=r(1),C=r(2);
   const y=A.t+A.h/2,m=10;let h='';
   const seg=(R1,R2)=>{const x1=R1.l+R1.w+m,x2=R2.l-m;return {d:`M${x1} ${y} L${x2} ${y}`,a:[x1,y,180],b:[x2,y,0]}};
   const s1=seg(A,B),s2=seg(B,C);
-  const ax=A.l+A.w/2,cx=C.l+C.w/2,top=A.t-m,peak=Math.max(14,A.t-(A.t)*.95);
-  const arc={d:`M${ax} ${top} C${ax} ${peak} ${cx} ${peak} ${cx} ${top}`,a:[ax,top,-90],b:[cx,top,90]};
-  [s1,s2,arc].forEach((o,i)=>{h+=`<path class="ar" id="lk${i}" d="${o.d}"/>`});
-  h+=head(...s1.a)+head(...s1.b)+head(...s2.a)+head(...s2.b)+head(arc.a[0],arc.a[1]+2,90)+head(arc.b[0],arc.b[1]+2,90);
+  [s1,s2].forEach((o,i)=>{h+=`<path class="ar" id="lk${i}" d="${o.d}"/>`});
+  h+=head(...s1.a)+head(...s1.b)+head(...s2.a)+head(...s2.b);
   g.innerHTML=h;$$('.ar',g).forEach(p=>p.style.setProperty('--L',p.getTotalLength()));
-  P={'01':$('#lk0',g),'12':$('#lk1',g),'02':$('#lk2',g)}};
+  P={'01':$('#lk0',g),'12':$('#lk1',g)}};
  new ResizeObserver(lay).observe(tri);lay();
  let cur=0,nxt=null,t0=0,wait=0;
  const here=i=>K.forEach((k,j)=>k.classList.toggle('here',j===i));
  const loop=ts=>{requestAnimationFrame(loop);const st=+(tj.dataset.st||0),live=tj.classList.contains('live');lk.classList.toggle('on',st>=1&&live);
   const go=st>=1&&live&&innerWidth>860&&P['01'];tri.classList.toggle('go',!!go);if(!go){here(null);nxt=null;return}
-  if(nxt===null){tri.classList.remove('mv');if(!wait){wait=ts+1400;here(cur)}if(ts<wait)return;wait=0;do{nxt=Math.floor(Math.random()*3)}while(nxt===cur);t0=ts;here(null)}
+  if(nxt===null){tri.classList.remove('mv');if(!wait){wait=ts+1400;here(cur)}if(ts<wait)return;wait=0;nxt=cur==0?1:cur==2?1:(Math.random()<.5?0:2);t0=ts;here(null)}
   tri.classList.add('mv');const key=[cur,nxt].sort().join(''),p=P[key],L=p.getTotalLength(),fwd=cur<nxt;
   const k=Math.min(1,(ts-t0)/1500),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;const pt=p.getPointAtLength((fwd?e:1-e)*L);
   dot.setAttribute('cx',pt.x);dot.setAttribute('cy',pt.y);
