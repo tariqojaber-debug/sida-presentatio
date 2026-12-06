@@ -148,68 +148,54 @@ h2{font-size:clamp(30px,4vw,54px);max-width:22ch}
 
 <!-- 3 TRAJECTORIES -->
 <style>
-.fwrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.6vw,36px);perspective:1600px;transform:rotateX(calc(var(--my,0)*-4deg)) rotateY(calc(var(--mx,0)*6deg));transition:transform .4s ease-out}
-.fw{opacity:0;transform:translateY(140px) rotateX(-40deg) scale(.9);transition:opacity .9s,transform 1.3s cubic-bezier(.2,.9,.25,1.15)}
-.live .fw{opacity:1;transform:none}.live .fw:nth-child(2){transition-delay:.15s}.live .fw:nth-child(3){transition-delay:.3s}
-.fbob{animation:bob 5s ease-in-out infinite}.fw:nth-child(2) .fbob{animation-delay:-1.6s}.fw:nth-child(3) .fbob{animation-delay:-3.2s}
-@keyframes bob{50%{transform:translateY(-12px) rotateZ(-.6deg)}}
-.fc{position:relative;height:clamp(290px,46vh,430px);transform-style:preserve-3d;transition:transform 1.3s cubic-bezier(.35,1.45,.45,1)}
-.fc.flip{transform:rotateY(180deg)}
-.ff,.fb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:clamp(20px,2.4vw,32px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
-.ff::before,.fb::before{content:"";position:absolute;top:12px;left:50%;width:64px;height:10px;margin-left:-32px;background:radial-gradient(circle,rgba(0,0,0,.35) 4px,transparent 5px) 0 0/16px 10px repeat-x}
-.ff::after,.fb::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);transition:transform 1.2s ease .2s;pointer-events:none}
-.fc.flip .fb::after{transform:translateX(120%)}
-.ff{justify-content:space-between}
-.c1 .ff{background:linear-gradient(160deg,#ffd83a,#fecc02 60%,#e8b800);color:#021a33}
-.c2 .ff{background:linear-gradient(160deg,#1a86c9,#006aa7 60%,#00578b);color:#fff}
-.c3 .ff{background:linear-gradient(160deg,#0f3866,#0a2a4f);color:#fff;box-shadow:inset 0 0 0 2px rgba(254,204,2,.55),0 40px 80px -40px rgba(0,0,0,.8)}
-.ff .ico{width:100%;height:58%;margin-top:14px}
-.ff .wd{font:800 clamp(24px,2.7vw,40px)/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.01em}
-.ff .hint{font-size:13px;opacity:.7;margin-top:6px}
-.fb{transform:rotateY(180deg);background:#f4f7fb;color:#021a33;justify-content:center;gap:14px}
-.fb b{font:700 12px Inter;letter-spacing:.08em;padding:6px 10px;border-radius:4px;width:max-content}
-.c1 .fb b{background:#fecc02;color:#021a33}.c2 .fb b{background:#006aa7;color:#fff}.c3 .fb b{background:#021a33;color:#fecc02}
-.fb h3{font-size:clamp(24px,2.5vw,34px)}
-.fb p{color:#3d5166;font-size:clamp(16px,1.35vw,18px)}
-.fb .bar{height:4px;border-radius:2px;width:0;transition:width 1s .9s}
-.c1 .fb .bar{background:#fecc02}.c2 .fb .bar{background:#006aa7}.c3 .fb .bar{background:#021a33}
-.fc.flip .fb .bar{width:64px}
-/* icons */
-.ico .ln{fill:none;stroke:currentColor;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:420;animation:drawl 3.6s ease-in-out infinite}
-.ico .bx{fill:currentColor;opacity:.22;transform-box:fill-box;transform-origin:bottom;animation:grow 3.6s ease-in-out infinite}
-.ico .bx:nth-of-type(2){animation-delay:.2s}.ico .bx:nth-of-type(3){animation-delay:.4s}.ico .bx:nth-of-type(4){animation-delay:.6s}
+.cyc{position:relative;height:min(58vh,560px);margin-top:4px}
+.cyc svg.wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}
+.wires g path{fill:none;stroke-linecap:round}
+.wires .fw1{stroke:var(--yel);stroke-width:2.5;stroke-dasharray:var(--L);stroke-dashoffset:var(--L);transition:stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1)}
+.wires .bw1{stroke:rgba(159,182,204,.55);stroke-width:1.6;stroke-dasharray:5 7;opacity:0;transition:opacity 1s .9s}
+.wires.on .fw1{stroke-dashoffset:0}.wires.on .fw1:nth-of-type(2){transition-delay:.35s}.wires.on .fw1:nth-of-type(3){transition-delay:.7s}
+.wires.on .bw1{opacity:1}
+.wires .flow{stroke:#fff;stroke-width:2.5;stroke-dasharray:2 16;opacity:0;animation:flow 1.2s linear infinite}
+.wires.on .flow{opacity:.55;transition:opacity 1s 1.4s}
+@keyframes flow{to{stroke-dashoffset:-18}}
+.wires .dot{fill:#fff;filter:drop-shadow(0 0 10px #fecc02) drop-shadow(0 0 22px #fecc02);opacity:0;transition:opacity .6s}
+.wires .halo{fill:none;stroke:#fecc02;stroke-width:2;opacity:0}
+.cyc.go .dot{opacity:1}.cyc.go .halo{opacity:.7}
+.tc{position:absolute;width:31%;min-height:0;border-radius:16px;padding:clamp(14px,1.6vw,22px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start;opacity:0;transform:translateY(80px) scale(.85) rotateX(-30deg);transition:opacity .9s,transform 1.2s cubic-bezier(.2,.9,.25,1.2),box-shadow .5s;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.live .tc{opacity:1;transform:none}.live .tc.t2{transition-delay:.15s}.live .tc.t3{transition-delay:.3s}
+.tc.here{transform:scale(1.05);box-shadow:0 0 0 3px #fff,0 0 50px rgba(254,204,2,.55),0 30px 60px -30px rgba(0,0,0,.8)}
+.tc.t1{left:0;top:0;background:linear-gradient(160deg,#ffd83a,#fecc02 60%,#e8b800);color:#021a33}
+.tc.t2{right:0;top:0;background:linear-gradient(160deg,#0f3866,#0a2a4f);color:#fff;box-shadow:inset 0 0 0 2px rgba(254,204,2,.55),0 30px 60px -30px rgba(0,0,0,.8)}
+.tc.t3{left:34.5%;bottom:0;background:linear-gradient(160deg,#1a86c9,#006aa7 60%,#00578b);color:#fff}
+.tc svg.mi{grid-row:span 3;width:clamp(52px,5vw,72px);height:clamp(52px,5vw,72px)}
+.tc b{font:800 clamp(17px,1.6vw,22px)/1 "Inter Tight",Inter,sans-serif;letter-spacing:.01em}
+.tc h3{font-size:clamp(17px,1.5vw,21px);margin-top:4px}
+.tc p{font-size:clamp(14px,1.15vw,16px);opacity:.82}
+.mi .ln{fill:none;stroke:currentColor;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:420;animation:drawl 3.6s ease-in-out infinite}
+.mi .arc{fill:none;stroke:currentColor;stroke-width:7;stroke-linecap:round;stroke-dasharray:300;animation:drawl 4s ease-in-out infinite}
+.mi .rg{fill:none;stroke:#fecc02;stroke-width:4;transform-box:fill-box;transform-origin:center;animation:pulse 2.8s ease-out infinite}
+.mi .rg:nth-of-type(2){animation-delay:1.4s}
 @keyframes drawl{0%{stroke-dashoffset:420}45%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-420}}
-@keyframes grow{0%,10%{transform:scaleY(.1)}50%,85%{transform:scaleY(1)}100%{transform:scaleY(.1)}}
-.ico .arc{fill:none;stroke:currentColor;stroke-width:6;stroke-linecap:round;stroke-dasharray:300;animation:drawl 4s ease-in-out infinite}
-.ico .pil{fill:currentColor;transform-box:fill-box;transform-origin:bottom;animation:grow 4s ease-in-out infinite}
-.ico .pil:nth-of-type(2){animation-delay:.25s}.ico .pil:nth-of-type(3){animation-delay:.5s}.ico .pil:nth-of-type(4){animation-delay:.75s}.ico .pil:nth-of-type(5){animation-delay:1s}
-.ico .rg{fill:none;stroke:#fecc02;stroke-width:3;transform-box:fill-box;transform-origin:center;animation:pulse 2.8s ease-out infinite}
-.ico .rg:nth-of-type(2){animation-delay:.9s}.ico .rg:nth-of-type(3){animation-delay:1.8s}
-.ico .core{fill:#fecc02}
-.ico .sweep{transform-origin:100px 70px;animation:spin 3.2s linear infinite}
-@keyframes pulse{from{transform:scale(.2);opacity:1}to{transform:scale(1.4);opacity:0}}
-@keyframes spin{to{transform:rotate(360deg)}}
-.tband{margin-top:clamp(22px,4vh,44px);display:flex;align-items:center;gap:16px;font:600 clamp(16px,1.5vw,20px) "Inter Tight",Inter,sans-serif}
+@keyframes pulse{from{transform:scale(.2);opacity:1}to{transform:scale(1.3);opacity:0}}
+.ccap{position:absolute;left:0;bottom:6%;width:31%;font:600 clamp(16px,1.5vw,20px)/1.35 "Inter Tight",Inter,sans-serif}
+.ccap em{font-style:normal;color:var(--yel)}
+.ccap small{display:flex;gap:16px;margin-top:10px;font:500 13px Inter;color:var(--mute)}
+.ccap small i{display:inline-block;width:26px;height:0;border-top:2.5px solid var(--yel);vertical-align:middle;margin-right:6px}
+.ccap small i.d{border-top:2px dashed rgba(159,182,204,.8)}
+.tband{margin-top:clamp(14px,2.5vh,26px);display:flex;align-items:center;gap:16px;font:600 clamp(16px,1.5vw,20px) "Inter Tight",Inter,sans-serif}
 .tband i{flex:none;width:40px;height:2px;background:var(--yel)}
-@media(max-width:800px){.fwrap{grid-template-columns:1fr;gap:12px}.fc{height:200px}.ff .ico{height:44%}}
+@media(max-width:860px){.cyc{height:auto;display:grid;gap:26px}.tc{position:relative;inset:auto!important;width:100%}.cyc svg.wires{display:none}.ccap{position:static;width:100%}.tc:not(.t3)::after{content:"↓";position:absolute;left:50%;bottom:-26px;color:var(--yel);font-weight:700}}
 </style>
 <section class="scene" id="s-traj" style="--n:4" data-t="Different realities">
 <div class="stage">
  <div class="head"><p class="kick">Annex · Different national realities</p><h2>One region, different development trajectories</h2></div>
  <div class="body">
-  <div class="fwrap">
-   <div class="fw c1"><div class="fbob"><div class="fc" data-f="1">
-    <div class="ff"><svg class="ico" viewBox="0 0 200 140" aria-hidden="true"><rect class="bx" x="20" y="90" width="28" height="40"/><rect class="bx" x="62" y="70" width="28" height="60"/><rect class="bx" x="104" y="50" width="28" height="80"/><rect class="bx" x="146" y="24" width="28" height="106"/><path class="ln" d="M14 112 L60 84 L100 96 L176 22 M150 22 h26 v26"/></svg><div><div class="wd">TRANSFORMING</div></div></div>
-    <div class="fb"><b>TRANSFORMING</b><h3>Economic and digital change</h3><p>Accountable innovation, responsible AI and inclusive growth.</p><span class="bar"></span></div>
-   </div></div></div>
-   <div class="fw c2"><div class="fbob"><div class="fc" data-f="2">
-    <div class="ff"><svg class="ico" viewBox="0 0 200 140" aria-hidden="true"><path class="arc" d="M10 120 Q100 -10 190 120"/><rect class="pil" x="34" y="78" width="10" height="42"/><rect class="pil" x="64" y="52" width="10" height="68"/><rect class="pil" x="95" y="44" width="10" height="76"/><rect class="pil" x="126" y="52" width="10" height="68"/><rect class="pil" x="156" y="78" width="10" height="42"/><path d="M4 122h192" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg><div><div class="wd">RECOVERING</div></div></div>
-    <div class="fb"><b>RECOVERING</b><h3>Transition and reconstruction</h3><p>Inclusive recovery, oversight, institutional reform and participation.</p><span class="bar"></span></div>
-   </div></div></div>
-   <div class="fw c3"><div class="fbob"><div class="fc" data-f="3">
-    <div class="ff"><svg class="ico" viewBox="0 0 200 140" aria-hidden="true"><circle class="rg" cx="100" cy="70" r="58"/><circle class="rg" cx="100" cy="70" r="58"/><circle class="rg" cx="100" cy="70" r="58"/><g class="sweep"><path d="M100 70 L100 12 A58 58 0 0 1 150 41 Z" fill="rgba(254,204,2,.25)"/></g><circle cx="100" cy="70" r="58" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/><circle class="core" cx="100" cy="70" r="9"/></svg><div><div class="wd">CRISIS</div></div></div>
-    <div class="fb"><b>CRISIS</b><h3>Conflict and disruption</h3><p>Institutional continuity, local governance, prevention and dialogue.</p><span class="bar"></span></div>
-   </div></div></div>
+  <div class="cyc" id="cyc">
+   <svg class="wires" id="wires" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fecc02"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9fb6cc"/></marker></defs><g id="wg"></g><circle class="halo" id="halo" r="14"/><circle class="dot" id="dot" r="8"/></svg>
+   <div class="tc t1" data-k="T"><svg class="mi" viewBox="0 0 200 140" aria-hidden="true"><path class="ln" d="M14 112 L60 84 L100 96 L176 22 M150 22 h26 v26"/></svg><b>TRANSFORMING</b><h3>Economic and digital change</h3><p>Accountable innovation, responsible AI and inclusive growth.</p></div>
+   <div class="tc t2" data-k="C"><svg class="mi" viewBox="0 0 140 140" aria-hidden="true"><circle class="rg" cx="70" cy="70" r="56"/><circle class="rg" cx="70" cy="70" r="56"/><circle cx="70" cy="70" r="12" fill="#fecc02"/></svg><b>CRISIS</b><h3>Conflict and disruption</h3><p>Institutional continuity, local governance, prevention and dialogue.</p></div>
+   <div class="tc t3" data-k="R"><svg class="mi" viewBox="0 0 200 140" aria-hidden="true"><path class="arc" d="M14 120 Q100 0 186 120"/><path d="M6 122h188" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg><b>RECOVERING</b><h3>Transition and reconstruction</h3><p>Inclusive recovery, oversight, institutional reform and participation.</p></div>
+   <p class="ccap" data-b="2">Trajectories are not fixed: <em>a country can move through all three, in any direction.</em><small><span><i></i>Main path</span><span><i class="d"></i>Setback</span></small></p>
   </div>
   <p class="tband" data-b="3"><i></i>Regional investment: continuity through disruption, shared tools, peer expertise and national uptake.</p>
  </div>
@@ -695,8 +681,34 @@ addEventListener('keydown',e=>{if(e.target.closest('input,textarea,video'))retur
  if(e.key=='Home')to=0;if(e.key=='End')to=B[B.length-1];if(e.key=='Escape')document.body.classList.remove('mo');
  if(to!=null){e.preventDefault();scrollTo({top:to,behavior:reduce?'auto':'smooth'})}});
 
-/* tilt the flip cards with the mouse */
-const tj=$('#s-traj');if(tj&&!reduce)tj.addEventListener('mousemove',e=>{tj.style.setProperty('--mx',(e.clientX/innerWidth-.5).toFixed(3));tj.style.setProperty('--my',(e.clientY/innerHeight-.5).toFixed(3))});
+/* trajectories cycle: wires between cards + travelling country dot */
+{const cyc=$('#cyc'),wg=$('#wg'),dot=$('#dot'),halo=$('#halo'),tj=$('#s-traj'),wires=$('#wires');
+ const card=k=>$(`.tc[data-k="${k}"]`,cyc);let P={};
+ const edge=(a,b,off)=>{const R=e=>({width:e.offsetWidth,height:e.offsetHeight,x:e.offsetLeft+e.offsetWidth/2,y:e.offsetTop+e.offsetHeight/2});const ra=R(a),rb=R(b);
+  const ca=[ra.x,ra.y],cb=[rb.x,rb.y];
+  const hit=(c,r,dx,dy)=>{const t=Math.min((r.width/2+14)/Math.abs(dx||1e-6),(r.height/2+14)/Math.abs(dy||1e-6));return [c[0]+dx*t,c[1]+dy*t]};
+  let dx=cb[0]-ca[0],dy=cb[1]-ca[1];const len=Math.hypot(dx,dy);dx/=len;dy/=len;
+  const nx=-dy,ny=dx;const s0=hit(ca,ra,dx+nx*off*.004,dy+ny*off*.004),e0=hit(cb,rb,-dx+nx*off*.004,-dy+ny*off*.004);
+  const mx=(s0[0]+e0[0])/2+nx*off,my=(s0[1]+e0[1])/2+ny*off;return `M${s0[0].toFixed(1)} ${s0[1].toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${e0[0].toFixed(1)} ${e0[1].toFixed(1)}`};
+ const build=()=>{if(innerWidth<=860)return;const F=[['T','C'],['C','R'],['R','T']];let h='';
+  F.forEach(([a,b])=>{const d=edge(card(a),card(b),-46);h+=`<path class="fw1" id="p${a}${b}" d="${d}" marker-end="url(#ah)"/>`});
+  F.forEach(([a,b])=>{const d=edge(card(b),card(a),-34);h+=`<path class="bw1" id="p${b}${a}" d="${d}" marker-end="url(#ah2)"/>`});
+  wg.innerHTML=h;F.forEach(([a,b])=>{const pth=$('#p'+a+b,wg);pth.style.setProperty('--L',pth.getTotalLength());const f=document.createElementNS('http://www.w3.org/2000/svg','path');f.setAttribute('class','flow');f.setAttribute('d',pth.getAttribute('d'));wg.append(f)});
+  P={};$$('path[id]',wg).forEach(p=>P[p.id.slice(1)]=p)};
+ new ResizeObserver(build).observe(cyc);build();
+ const route=['TC','CR','RT','TC','CR','RC','CR','RT'];let seg=0,t0=null,pause=0,last='T';
+ const here=k=>$$('.tc',cyc).forEach(c=>c.classList.toggle('here',c.dataset.k==k));
+ const loop=ts=>{requestAnimationFrame(loop);const st=+(tj.dataset.st||0);const go=st>=2&&tj.classList.contains('live')&&innerWidth>860;cyc.classList.toggle('go',go);wires.classList.toggle('on',st>=1&&tj.classList.contains('live'));
+  if(!go){here(null);t0=null;return}
+  const id=route[seg],p=P[id];if(!p)return;if(t0===null){t0=ts;here(id[0])}
+  const dur=id=='RC'||id=='CR'&&route[seg-1]=='RC'?1500:2100;
+  if(ts<pause)return;
+  let k=Math.min(1,(ts-t0)/dur);const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;const L=p.getTotalLength(),pt=p.getPointAtLength(e*L);
+  dot.setAttribute('cx',pt.x);dot.setAttribute('cy',pt.y);halo.setAttribute('cx',pt.x);halo.setAttribute('cy',pt.y);halo.setAttribute('r',(12+Math.sin(ts/180)*4).toFixed(1));
+  if(k>.15&&k<.9)here(null);
+  if(k>=1){here(id[1]);seg=(seg+1)%route.length;t0=ts+1100;pause=ts+1100}};
+ if(!reduce)requestAnimationFrame(loop);else{wires.classList.add('on')}
+}
 
 /* cursor */
 if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce){const c=$('#cur');let mx=-99,my=-99,x=-99,y=-99;
