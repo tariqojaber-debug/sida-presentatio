@@ -33,6 +33,7 @@ h2{font-size:clamp(30px,4vw,54px);max-width:22ch}
 .w>span{display:inline-block;transform:translateY(110%);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
 .live .w>span{transform:none}
 .lo{display:block;width:auto;opacity:.92}
+.swc{border-radius:8px;opacity:1!important;box-shadow:0 8px 24px -12px rgba(0,0,0,.6)}
 .lgs{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
 .head{position:relative}
 .head>.lgs{position:absolute;right:0;top:0;gap:28px;margin:0}
@@ -87,7 +88,7 @@ h2{font-size:clamp(30px,4vw,54px);max-width:22ch}
 #s-cover video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32;scale:calc(1 + var(--t,0)*.25)}
 #s-cover .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(2,26,51,.96) 20%,rgba(2,26,51,.55) 70%,rgba(2,26,51,.3)),linear-gradient(0deg,var(--bg),transparent 40%)}
 #s-cover .body{flex:none;transform:translateY(calc(var(--t,0)*-14vh));opacity:calc(1 - var(--t,0)*1.3)}
-.cvl{display:flex;align-items:center;gap:26px;margin-bottom:clamp(26px,5vh,48px)}.cvl i{width:1px;height:60px;background:rgba(255,255,255,.35)}.cvl img{display:block;width:auto}
+.cvl{display:flex;align-items:center;gap:26px;margin-bottom:clamp(26px,5vh,48px)}.cvl i{width:1px;height:60px;background:rgba(255,255,255,.35)}.cvl img{display:block;width:auto}.cvl img.swc{border-radius:10px}
 #s-cover h1{font-size:clamp(46px,7.4vw,108px);font-weight:800;max-width:12ch;line-height:.98}
 #s-cover h1 em{font-style:normal;color:var(--yel)}
 #s-cover .sub{font-size:clamp(18px,1.8vw,23px);color:#d7e2ee;max-width:46ch;margin-top:26px}
@@ -105,7 +106,7 @@ h2{font-size:clamp(30px,4vw,54px);max-width:22ch}
 <div class="stage">
  <video src="aspire.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video><div class="veil"></div>
  <div class="body">
-  <div class="cvl" data-b="0"><img src="logo-undp.svg" alt="UNDP" style="height:82px"><i></i><img src="logo-sweden.svg" alt="Sweden Sverige" style="height:58px"></div>
+  <div class="cvl" data-b="0"><img src="logo-undp.svg" alt="UNDP" style="height:82px"><i></i><img class="swc" src="logo-sweden-color.png" alt="Sweden Sverige" style="height:75px"></div>
   <h1>Democratic governance in a <em>changing region</em></h1>
  </div>
  <svg class="flag" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56"/><path d="M42 4v112M4 60h112"/></svg>
@@ -420,7 +421,7 @@ h2{font-size:clamp(30px,4vw,54px);max-width:22ch}
  <div class="body">
   <div class="cols3 xr">
    <div data-b="0" class="zoom" data-a="0"><div class="lgs"><img class="lo" src="logo-wla.svg" alt="Women’s Leadership Academy" style="height:60px"></div><h3>Women’s Leadership Academy for the Digital Era</h3><div class="big">~<span data-c="300"></span> women leaders from <span data-c="60"></span> countries</div><p>Arab regional initiative scaled globally, with additional support from Spain and Canada. LAC edition, ongoing Georgia and Jamaica; upcoming Ukraine, Nepal, Liberia, Ethiopia, Mexico.</p></div>
-   <div data-b="1" class="zoom" data-a="1"><div class="lgs"><img class="lo" src="logo-aecid.svg" alt="AECID" style="height:32px"><img class="lo" src="logo-canada.svg" alt="Canada" style="height:30px"><img class="lo" src="logo-sweden.svg" alt="Sweden Sverige" style="height:30px"></div><h3>eMonitor+</h3><div class="big"><span data-c="40"></span> countries with 14 in LAC</div><p>Platform now funded by AECID and Canada. Sida enables national deployment in Arab States. Evidence with justice institutions in Libya and electoral law reform in Panama</p></div>
+   <div data-b="1" class="zoom" data-a="1"><div class="lgs"><img class="lo" src="logo-aecid.svg" alt="AECID" style="height:32px"><img class="lo" src="logo-canada.svg" alt="Canada" style="height:30px"><img class="lo swc" src="logo-sweden-color.png" alt="Sweden Sverige" style="height:39px"></div><h3>eMonitor+</h3><div class="big"><span data-c="40"></span> countries with 14 in LAC</div><p>Platform now funded by AECID and Canada. Sida enables national deployment in Arab States. Evidence with justice institutions in Libya and electoral law reform in Panama</p></div>
    <div data-b="2" class="zoom" data-a="2"><div class="lgs"></div><h3>AI governance and elections</h3><div class="big">Jordan–Mexico exchange</div><p>Mexican expertise supports Jordan’s institutional digital readiness. Regional dialogue contributed to the global AI in Elections Alliance.</p></div>
   </div>
  </div>
@@ -448,7 +449,7 @@ h2{font-size:clamp(30px,4vw,54px);max-width:22ch}
  <div class="body">
   <div class="val">
    <div class="col"><div class="left" data-b="0" data-a="0"><h3>Peace and regional stability</h3><p>Address drivers of instability and conflict in Europe’s wider neighborhood through inclusive governance and regional cooperation.</p></div><div class="left" data-b="2" data-a="2"><h3>Trusted partnerships and influence</h3><p>Preserve institutional relationships, regional credibility and opportunities to advance democratic values and human rights.</p></div></div>
-   <div class="hub zoom" data-b="0"><img src="logo-undp.svg" alt="UNDP" style="height:58px;display:block;margin:0 auto 10px"><img src="logo-sweden.svg" alt="Sweden Sverige" style="height:30px;display:block;margin:0 auto"></div>
+   <div class="hub zoom" data-b="0"><img src="logo-undp.svg" alt="UNDP" style="height:58px;display:block;margin:0 auto 10px"><img class="swc" src="logo-sweden-color.png" alt="Sweden Sverige" style="height:39px;display:block;margin:0 auto"></div>
    <div class="col"><div data-b="1" data-a="1"><h3>Democratic resilience</h3><p>Develop shared responses to disinformation, digital threats and AI risks that transcend national borders.</p></div><div data-b="3" data-a="3"><h3>Value for public funds</h3><p>Build on established regional institutions, leverage other donors’ funding and scale proven approaches across countries.</p></div></div>
   </div>
  </div>
@@ -494,7 +495,7 @@ h2{font-size:clamp(30px,4vw,54px);max-width:22ch}
 <section class="scene" id="s-end" style="--n:1" data-t="Thank you">
 <div class="stage">
  <div class="glow"></div>
- <div style="position:relative"><p class="kick" data-b="0">THE END</p><h2>Thank you.</h2><div class="lgs" data-b="0"><img class="lo" src="logo-undp.svg" alt="UNDP" style="height:80px"><img class="lo" src="logo-sweden.svg" alt="Sweden Sverige" style="height:52px"></div></div>
+ <div style="position:relative"><p class="kick" data-b="0">THE END</p><h2>Thank you.</h2><div class="lgs" data-b="0"><img class="lo" src="logo-undp.svg" alt="UNDP" style="height:80px"><img class="lo swc" src="logo-sweden-color.png" alt="Sweden Sverige" style="height:67px"></div></div>
 </div>
 </section>
 
