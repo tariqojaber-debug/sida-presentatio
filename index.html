@@ -32,6 +32,10 @@ h2{font-size:clamp(30px,4vw,54px);max-width:22ch}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
 .w>span{display:inline-block;transform:translateY(110%);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
 .live .w>span{transform:none}
+.lg{display:inline-flex;align-items:center;background:#fff;border-radius:8px;padding:6px 10px;box-shadow:0 8px 24px -12px rgba(0,0,0,.6)}
+.lg img{display:block;width:auto}
+.lgs{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.head .lgs{margin-bottom:16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -77,6 +81,7 @@ h2{font-size:clamp(30px,4vw,54px);max-width:22ch}
 #s-cover video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32;scale:calc(1 + var(--t,0)*.25)}
 #s-cover .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(2,26,51,.96) 20%,rgba(2,26,51,.55) 70%,rgba(2,26,51,.3)),linear-gradient(0deg,var(--bg),transparent 40%)}
 #s-cover .body{flex:none;transform:translateY(calc(var(--t,0)*-14vh));opacity:calc(1 - var(--t,0)*1.3)}
+.cvl{margin-bottom:clamp(20px,4vh,40px)}.cvl .lg{padding:10px 18px;gap:18px;border-radius:12px}.cvl .lg i{width:1px;align-self:stretch;background:#d3dbe4}
 #s-cover h1{font-size:clamp(46px,7.4vw,108px);font-weight:800;max-width:12ch;line-height:.98}
 #s-cover h1 em{font-style:normal;color:var(--yel)}
 #s-cover .sub{font-size:clamp(18px,1.8vw,23px);color:#d7e2ee;max-width:46ch;margin-top:26px}
@@ -94,6 +99,7 @@ h2{font-size:clamp(30px,4vw,54px);max-width:22ch}
 <div class="stage">
  <video src="aspire.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video><div class="veil"></div>
  <div class="body">
+  <div class="cvl" data-b="0"><span class="lg big"><img src="logo-undp.png" alt="UNDP" style="height:84px"><i></i><img src="logo-sweden.png" alt="Sweden Sverige" style="height:58px"></span></div>
   <p class="kick" data-b="0">Embassy of Sweden, Amman · 7 December 2026</p>
   <h1>Democratic governance in a <em>changing region</em></h1>
   <p class="sub" data-b="0">The strategic value of Sweden’s partnership with UNDP in the Arab States</p>
@@ -226,7 +232,7 @@ h2{font-size:clamp(30px,4vw,54px);max-width:22ch}
 </style>
 <section class="scene" style="--n:4" data-t="UNDP’s governance work">
 <div class="stage">
- <div class="head"><p class="kick">UNDP’s governance work</p><h2>Global expertise, regional cooperation, national results</h2></div>
+ <div class="head"><div class="lgs"><span class="lg"><img src="logo-undp.png" alt="UNDP" style="height:44px"></span><span class="lg"><img src="logo-aecid.png" alt="AECID" style="height:30px"></span></div><p class="kick">UNDP’s governance work</p><h2>Global expertise, regional cooperation, national results</h2></div>
  <div class="body">
   <div class="tiers">
    <div class="tier left" data-b="0"><b>GLOBAL</b><h3>UNDP Strategic Plan / G4PP</h3><p>Effective governance; gender equality and digital/AI transformation; global tools and expertise.</p></div>
@@ -293,7 +299,7 @@ h2{font-size:clamp(30px,4vw,54px);max-width:22ch}
 </style>
 <section class="scene" id="s-film" style="--n:2" data-t="Staying engaged">
 <div class="stage">
- <div class="head"><p class="kick">ASPIRE · 2014–2026</p><h2>The power of staying engaged</h2><p class="lede">Twelve years of Swedish partnership</p></div>
+ <div class="head"><p class="kick">ASPIRE · 2014–2026</p><h2>The power of staying engaged</h2><p class="lede">Twelve years of Swedish partnership</p><div class="lgs" style="justify-content:center;margin-top:12px"><span class="lg"><img src="logo-undp.png" alt="UNDP" style="height:36px"></span><span class="lg"><img src="logo-sweden.png" alt="Sweden Sverige" style="height:28px"></span></div></div>
  <div class="film" id="film"><video id="vid" src="aspire.mp4" poster="poster.jpg" preload="metadata" playsinline></video><button class="play" id="play" aria-label="Play film"><svg viewBox="0 0 40 40"><path d="M13 9l18 11-18 11z" fill="#021a33"/></svg></button></div>
  <div class="fbot"><div class="yr" id="yr">2014</div><div><div class="tl" id="tl"><div class="ax"></div><div class="fx"></div></div><div data-b="1" style="transform:none;filter:none"><div class="trio"><span>Regional investment.</span><span>National impact.</span><span>Global value.</span></div></div></div></div>
 </div>
@@ -312,9 +318,9 @@ h2{font-size:clamp(30px,4vw,54px);max-width:22ch}
  <div class="head"><p class="kick">Regional institutions</p><h2>What Sweden helped build, the region increasingly owns</h2></div>
  <div class="body">
   <div class="cols3 inst">
-   <div data-b="0" class="zoom" data-a="0"><h3>ArabEMBs</h3><div class="ab">Arab Electoral Management Bodies</div><p>12 member institutions, from six founders; Secretariat and women’s and youth networks.</p><p class="res">Adopted Strategic Framework and Workplan 2026–2029.</p></div>
-   <div data-b="1" class="zoom" data-a="1"><h3>League of Arab States</h3><div class="ab">Electoral Affairs Department</div><p>Regional knowledge hub and biennial EMB forum.</p><p class="res">Institutionalised regional dialogue and member-state services.</p></div>
-   <div data-b="2" class="zoom" data-a="2"><h3>ANNHRI</h3><div class="ab">Arab Network of National Human Rights Institutions</div><p>Electoral rights, inclusion and rights monitoring.</p><p class="res">Stronger links between rights institutions and electoral bodies.</p></div>
+   <div data-b="0" class="zoom" data-a="0"><div class="lgs" style="margin-bottom:16px"><span class="lg"><img src="logo-arabembs.png" alt="ArabEMBs" style="height:58px"></span></div><h3>ArabEMBs</h3><div class="ab">Arab Electoral Management Bodies</div><p>12 member institutions, from six founders; Secretariat and women’s and youth networks.</p><p class="res">Adopted Strategic Framework and Workplan 2026–2029.</p></div>
+   <div data-b="1" class="zoom" data-a="1"><div class="lgs" style="margin-bottom:16px"><span class="lg"><img src="logo-las.png" alt="League of Arab States" style="height:58px"></span></div><h3>League of Arab States</h3><div class="ab">Electoral Affairs Department</div><p>Regional knowledge hub and biennial EMB forum.</p><p class="res">Institutionalised regional dialogue and member-state services.</p></div>
+   <div data-b="2" class="zoom" data-a="2"><div class="lgs" style="margin-bottom:16px"><span class="lg"><img src="logo-annhri.png" alt="ANNHRI" style="height:58px"></span></div><h3>ANNHRI</h3><div class="ab">Arab Network of National Human Rights Institutions</div><p>Electoral rights, inclusion and rights monitoring.</p><p class="res">Stronger links between rights institutions and electoral bodies.</p></div>
   </div>
  </div>
  <p class="src">Sources: ASPIRE programme reporting; UNDP–Sida Phase III launch, 2025; internal institutional records.</p>
@@ -341,7 +347,7 @@ h2{font-size:clamp(30px,4vw,54px);max-width:22ch}
 </style>
 <section class="scene" style="--n:4" data-t="Women’s Leadership Academy">
 <div class="stage">
- <div class="head"><p class="kick">Women’s Leadership Academy</p><h2>Regional roots, global reach</h2></div>
+ <div class="head"><div class="lgs"><span class="lg"><img src="logo-wla.png" alt="Women’s Leadership Academy" style="height:52px"></span><span class="lg"><img src="logo-undp.png" alt="UNDP" style="height:44px"></span><span class="lg"><img src="logo-dppa.png" alt="DPPA" style="height:36px"></span><span class="lg"><img src="logo-aecid.png" alt="AECID" style="height:28px"></span></div><p class="kick">Women’s Leadership Academy</p><h2>Regional roots, global reach</h2></div>
  <div class="body">
   <div class="acad">
    <div class="bn" data-b="0"><div><div class="giant">~<span data-c="300"></span></div><p>women leaders</p></div><div><div class="giant">~<span data-c="60"></span></div><p>countries represented</p></div><small>Global UNDP–DPPA initiative</small></div>
@@ -381,7 +387,7 @@ h2{font-size:clamp(30px,4vw,54px);max-width:22ch}
  <div class="head"><p class="kick">The digital shift</p><h2>Democratic participation and trust are shaped online</h2></div>
  <div class="body">
   <div class="trackw" data-b="0"><div class="track">
-   <div data-a="0"><h3>Information integrity</h3><p>59% of surveyed social media users distrust news and information. Response: UNESCO cooperation and media literacy.</p></div>
+   <div data-a="0"><div class="lgs" style="margin-bottom:14px"><span class="lg"><img src="logo-unesco.png" alt="UNESCO" style="height:40px"></span></div><h3>Information integrity</h3><p>59% of surveyed social media users distrust news and information. Response: UNESCO cooperation and media literacy.</p></div>
    <div data-a="1"><h3>Online violence (Jordan 2024)</h3><p>45% of comments on posts containing electoral violence against women endorsed or encouraged it. Response: eMonitor+.</p></div>
    <div data-a="2"><h3>Digital readiness and AI governance</h3><p>11 EMBs assessed; Jordan digital readiness pilot with INE Mexico; UNDP’s first AI and elections training.</p></div>
    <div data-a="3"><h3>Global learning and South–South cooperation</h3><p>ASPIRE webinars evolved into the global AI in Elections Alliance. Global study: 53 EMBs, six regions.</p></div>
@@ -475,7 +481,7 @@ h2{font-size:clamp(30px,4vw,54px);max-width:22ch}
 </style>
 <section class="scene" style="--n:4" data-t="Value for Sweden">
 <div class="stage">
- <div class="head"><p class="kick">The strategic value for Sweden</p><h2>Why continued investment in MENA matters to Sweden</h2></div>
+ <div class="head"><div class="lgs"><span class="lg"><img src="logo-sweden.png" alt="Sweden Sverige" style="height:36px"></span></div><p class="kick">The strategic value for Sweden</p><h2>Why continued investment in MENA matters to Sweden</h2></div>
  <div class="body">
   <div class="val">
    <div class="col"><div class="left" data-b="0" data-a="0"><h3>Peace and stability</h3><p>Support regional dialogue, conflict-sensitive institutions and prevention in Europe’s neighbourhood.</p></div><div class="left" data-b="2" data-a="2"><h3>International credibility</h3><p>Sustain trusted partnerships and Sweden’s capacity to convene and influence through cooperation.</p></div></div>
@@ -503,8 +509,8 @@ h2{font-size:clamp(30px,4vw,54px);max-width:22ch}
  <div class="head"><p class="kick">Proposed investment directions</p><h2>Build on what Sweden has already enabled</h2></div>
  <div class="body">
   <div class="dirs">
-   <div class="left" data-b="0"><h3>Connected, accountable institutions</h3><span class="fr">ArabEMBs, LAS and ANNHRI</span><svg viewBox="0 0 40 20"><path d="M2 10h34M28 3l8 7-8 7"/></svg><span class="to">Connect institutions, municipalities and communities.<em>Aim: accountable governance and inclusive recovery.</em></span></div>
-   <div class="left" data-b="1"><h3>Women’s leadership and influence</h3><span class="fr">Academy</span><svg viewBox="0 0 40 20"><path d="M2 10h34M28 3l8 7-8 7"/></svg><span class="to">Levant edition in Jordan and alumnae-led national adaptations.<em>Aim: cross-sector leadership and women’s influence.</em></span></div>
+   <div class="left" data-b="0"><h3>Connected, accountable institutions</h3><span class="fr"><span class="lgs" style="margin-bottom:6px"><span class="lg"><img src="logo-arabembs.png" alt="ArabEMBs" style="height:24px"></span><span class="lg"><img src="logo-las.png" alt="LAS" style="height:24px"></span><span class="lg"><img src="logo-annhri.png" alt="ANNHRI" style="height:24px"></span></span>ArabEMBs, LAS and ANNHRI</span><svg viewBox="0 0 40 20"><path d="M2 10h34M28 3l8 7-8 7"/></svg><span class="to">Connect institutions, municipalities and communities.<em>Aim: accountable governance and inclusive recovery.</em></span></div>
+   <div class="left" data-b="1"><h3>Women’s leadership and influence</h3><span class="fr"><span class="lgs" style="margin-bottom:6px"><span class="lg"><img src="logo-wla.png" alt="Women’s Leadership Academy" style="height:26px"></span></span>Academy</span><svg viewBox="0 0 40 20"><path d="M2 10h34M28 3l8 7-8 7"/></svg><span class="to">Levant edition in Jordan and alumnae-led national adaptations.<em>Aim: cross-sector leadership and women’s influence.</em></span></div>
    <div class="left" data-b="2"><h3>Evidence for prevention and policy</h3><span class="fr">eMonitor+</span><svg viewBox="0 0 40 20"><path d="M2 10h34M28 3l8 7-8 7"/></svg><span class="to">eMonitor++ and university-led comparable online violence data.<em>Aim: risk-informed programming and evidence-based policy.</em></span></div>
    <div class="left" data-b="3"><h3>Democratic governance in the AI era</h3><span class="fr">Jordan’s readiness pilot</span><svg viewBox="0 0 40 20"><path d="M2 10h34M28 3l8 7-8 7"/></svg><span class="to">Regional AI governance, digital readiness and safeguards.<em>Aim: responsible adoption and institutional resilience.</em></span></div>
   </div>
@@ -543,6 +549,7 @@ h2{font-size:clamp(30px,4vw,54px);max-width:22ch}
 .mult h2{margin-bottom:clamp(16px,3vh,28px)}
 .pt{padding:clamp(8px,1.6vh,14px) 0 clamp(8px,1.6vh,14px) 16px;border-left:3px solid var(--line);transition:border-color .5s,opacity .9s,transform 1.1s,filter .9s}
 .pt.act{border-color:var(--yel)}
+.pt{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-items:center}.pt .pl{grid-row:span 2}.pt .lg{padding:4px 8px}.pt:last-of-type b,.pt:last-of-type span:not(.pl){grid-column:2}
 .pt b{display:block;font:700 clamp(17px,1.6vw,21px) "Inter Tight",Inter,system-ui,sans-serif}.pt span{color:var(--mute);font-size:15px}
 #rip{width:100%;max-height:66vh;aspect-ratio:1}
 #rip circle.r{fill:rgba(254,204,2,.05);stroke:var(--yel);stroke-width:1.5;transform-origin:200px 200px;transform:scale(0);opacity:0;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),opacity .8s}
@@ -556,9 +563,9 @@ h2{font-size:clamp(30px,4vw,54px);max-width:22ch}
   <div class="mult">
    <div>
     <h2>How Sweden’s investment multiplies value</h2>
-    <div class="pt left" data-b="0" data-a="0"><b>Sweden / Sida</b><span>Anchor financing: regional cooperation, Academy core capacity and eMonitor+ development.</span></div>
-    <div class="pt left" data-b="1" data-a="1"><b>Spain / AECID</b><span>Electoral Compass: eMonitor+, digital readiness and Academy editions.</span></div>
-    <div class="pt left" data-b="2" data-a="2"><b>Canada and other partners</b><span>Complementary participation, advocacy and technical cooperation.</span></div>
+    <div class="pt left" data-b="0" data-a="0"><span class="pl"><span class="lg"><img src="logo-sweden.png" alt="Sweden Sverige" style="height:28px"></span></span><b>Sweden / Sida</b><span>Anchor financing: regional cooperation, Academy core capacity and eMonitor+ development.</span></div>
+    <div class="pt left" data-b="1" data-a="1"><span class="pl"><span class="lg"><img src="logo-aecid.png" alt="AECID" style="height:26px"></span></span><b>Spain / AECID</b><span>Electoral Compass: eMonitor+, digital readiness and Academy editions.</span></div>
+    <div class="pt left" data-b="2" data-a="2"><span class="pl"><span class="lg"><img src="logo-canada.png" alt="Canada" style="height:26px"></span></span><b>Canada and other partners</b><span>Complementary participation, advocacy and technical cooperation.</span></div>
     <div class="pt left" data-b="3" data-a="3"><b>National and regional partners</b><span>Staff, facilities, expertise, country-office resources and activity contributions.</span></div>
     <p class="close" data-b="3">Complementary investment extends the reach of shared tools.</p>
    </div>
