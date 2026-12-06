@@ -148,56 +148,53 @@ h2{font-size:clamp(30px,4vw,54px);max-width:22ch}
 
 <!-- 3 TRAJECTORIES -->
 <style>
-.cyc{position:relative;height:min(58vh,560px);margin-top:4px}
-.cyc svg.wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}
-.wires g path{fill:none;stroke-linecap:round}
-.wires .fw1{stroke:var(--yel);stroke-width:2.5;stroke-dasharray:var(--L);stroke-dashoffset:var(--L);transition:stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1)}
-.wires .bw1{stroke:rgba(159,182,204,.55);stroke-width:1.6;stroke-dasharray:5 7;opacity:0;transition:opacity 1s .9s}
-.wires.on .fw1{stroke-dashoffset:0}.wires.on .fw1:nth-of-type(2){transition-delay:.35s}.wires.on .fw1:nth-of-type(3){transition-delay:.7s}
-.wires.on .bw1{opacity:1}
-.wires .flow{stroke:#fff;stroke-width:2.5;stroke-dasharray:2 16;opacity:0;animation:flow 1.2s linear infinite}
-.wires.on .flow{opacity:.55;transition:opacity 1s 1.4s}
-@keyframes flow{to{stroke-dashoffset:-18}}
-.wires .dot{fill:#fff;filter:drop-shadow(0 0 10px #fecc02) drop-shadow(0 0 22px #fecc02);opacity:0;transition:opacity .6s}
-.wires .halo{fill:none;stroke:#fecc02;stroke-width:2;opacity:0}
-.cyc.go .dot{opacity:1}.cyc.go .halo{opacity:.7}
-.tc{position:absolute;width:31%;min-height:0;border-radius:16px;padding:clamp(14px,1.6vw,22px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start;opacity:0;transform:translateY(80px) scale(.85) rotateX(-30deg);transition:opacity .9s,transform 1.2s cubic-bezier(.2,.9,.25,1.2),box-shadow .5s;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
-.live .tc{opacity:1;transform:none}.live .tc.t2{transition-delay:.15s}.live .tc.t3{transition-delay:.3s}
-.tc.here{transform:scale(1.05);box-shadow:0 0 0 3px #fff,0 0 50px rgba(254,204,2,.55),0 30px 60px -30px rgba(0,0,0,.8)}
-.tc.t1{left:0;top:0;background:linear-gradient(160deg,#ffd83a,#fecc02 60%,#e8b800);color:#021a33}
-.tc.t2{right:0;top:0;background:linear-gradient(160deg,#0f3866,#0a2a4f);color:#fff;box-shadow:inset 0 0 0 2px rgba(254,204,2,.55),0 30px 60px -30px rgba(0,0,0,.8)}
-.tc.t3{left:34.5%;bottom:0;background:linear-gradient(160deg,#1a86c9,#006aa7 60%,#00578b);color:#fff}
-.tc svg.mi{grid-row:span 3;width:clamp(52px,5vw,72px);height:clamp(52px,5vw,72px)}
-.tc b{font:800 clamp(17px,1.6vw,22px)/1 "Inter Tight",Inter,sans-serif;letter-spacing:.01em}
-.tc h3{font-size:clamp(17px,1.5vw,21px);margin-top:4px}
-.tc p{font-size:clamp(14px,1.15vw,16px);opacity:.82}
-.mi .ln{fill:none;stroke:currentColor;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:420;animation:drawl 3.6s ease-in-out infinite}
-.mi .arc{fill:none;stroke:currentColor;stroke-width:7;stroke-linecap:round;stroke-dasharray:300;animation:drawl 4s ease-in-out infinite}
-.mi .rg{fill:none;stroke:#fecc02;stroke-width:4;transform-box:fill-box;transform-origin:center;animation:pulse 2.8s ease-out infinite}
-.mi .rg:nth-of-type(2){animation-delay:1.4s}
-@keyframes drawl{0%{stroke-dashoffset:420}45%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-420}}
-@keyframes pulse{from{transform:scale(.2);opacity:1}to{transform:scale(1.3);opacity:0}}
-.ccap{position:absolute;left:0;bottom:6%;width:31%;font:600 clamp(16px,1.5vw,20px)/1.35 "Inter Tight",Inter,sans-serif}
-.ccap em{font-style:normal;color:var(--yel)}
-.ccap small{display:flex;gap:16px;margin-top:10px;font:500 13px Inter;color:var(--mute)}
-.ccap small i{display:inline-block;width:26px;height:0;border-top:2.5px solid var(--yel);vertical-align:middle;margin-right:6px}
-.ccap small i.d{border-top:2px dashed rgba(159,182,204,.8)}
-.tband{margin-top:clamp(14px,2.5vh,26px);display:flex;align-items:center;gap:16px;font:600 clamp(16px,1.5vw,20px) "Inter Tight",Inter,sans-serif}
-.tband i{flex:none;width:40px;height:2px;background:var(--yel)}
-@media(max-width:860px){.cyc{height:auto;display:grid;gap:26px}.tc{position:relative;inset:auto!important;width:100%}.cyc svg.wires{display:none}.ccap{position:static;width:100%}.tc:not(.t3)::after{content:"↓";position:absolute;left:50%;bottom:-26px;color:var(--yel);font-weight:700}}
+.orb{position:relative;height:min(62vh,600px)}
+.orb svg.ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.ring .rtrack{fill:none;stroke:rgba(254,204,2,.85);stroke-width:2.5;stroke-dasharray:var(--L);stroke-dashoffset:var(--L);transition:stroke-dashoffset 2.2s cubic-bezier(.4,0,.2,1)}
+.live .ring .rtrack{stroke-dashoffset:0}
+.ring .glow{fill:none;stroke:rgba(254,204,2,.18);stroke-width:14;opacity:0;transition:opacity 1s 1.6s}.live .ring .glow{opacity:1}
+.ring .flow{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-dasharray:2 22;opacity:0;animation:flow 1.4s linear infinite;transition:opacity 1s 2s}
+.live .ring .flow{opacity:.6}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.ring .chev{fill:#fecc02;opacity:0;transition:opacity .8s 2.2s}.live .ring .chev{opacity:1}
+.ring .spoke{stroke:rgba(159,182,204,.25);stroke-width:1.5;stroke-dasharray:3 6}
+.ring .dot{fill:#fff;filter:drop-shadow(0 0 10px #fecc02) drop-shadow(0 0 24px #fecc02);opacity:0;transition:opacity .6s}
+.ring .trail{fill:none;stroke:url(#tg);stroke-width:6;stroke-linecap:round;opacity:0;transition:opacity .6s}
+.orb.go .dot,.orb.go .trail{opacity:1}
+.core{position:absolute;left:50%;top:var(--cy,54%);width:clamp(190px,19vw,250px);aspect-ratio:1;transform:translate(-50%,-50%) scale(.6);opacity:0;border-radius:50%;display:grid;place-items:center;text-align:center;padding:clamp(18px,2vw,30px);background:radial-gradient(circle at 35% 30%,#1b7fc4,#06417d 70%);box-shadow:0 0 0 1px rgba(254,204,2,.5),0 30px 80px -20px rgba(0,0,0,.8),inset 0 0 40px rgba(0,0,0,.25);transition:opacity 1s,transform 1.4s cubic-bezier(.2,.9,.25,1.2)}
+.live .core{opacity:1;transform:translate(-50%,-50%)}
+.core::before,.core::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:1.5px solid rgba(254,204,2,.45);animation:rip 3.4s ease-out infinite}.core::after{animation-delay:1.7s}
+@keyframes rip{from{transform:scale(.92);opacity:1}to{transform:scale(1.3);opacity:0}}
+.core p{font:600 clamp(13px,1.15vw,16px)/1.35 "Inter Tight",Inter,sans-serif;opacity:0;transition:opacity .9s}
+.core p b{display:block;color:var(--yel);font-size:1.25em;margin-bottom:6px}
+.core .pin{width:16px;height:16px;border-radius:50%;background:var(--yel);box-shadow:0 0 20px var(--yel);position:absolute;transition:opacity .6s}
+.orb[data-c="1"] .core p{opacity:1}.orb[data-c="1"] .core .pin{opacity:0}
+.oc{position:absolute;width:clamp(230px,23vw,300px);transform:translate(-50%,-50%) scale(.7);opacity:0;border-radius:16px;padding:clamp(14px,1.4vw,20px);transition:opacity .9s,transform 1.2s cubic-bezier(.2,.9,.25,1.25),box-shadow .5s;box-shadow:0 30px 60px -30px rgba(0,0,0,.85);z-index:2}
+.live .oc{opacity:1;transform:translate(-50%,-50%)}.live .oc.o2{transition-delay:.25s}.live .oc.o3{transition-delay:.5s}
+.oc.here{transform:translate(-50%,-50%) scale(1.07);box-shadow:0 0 0 3px #fff,0 0 60px rgba(254,204,2,.6),0 30px 60px -30px rgba(0,0,0,.85)}
+.oc.o1{background:linear-gradient(160deg,#ffd83a,#fecc02 60%,#e8b800);color:#021a33}
+.oc.o2{background:linear-gradient(160deg,#0f3866,#0a2a4f);color:#fff;box-shadow:inset 0 0 0 2px rgba(254,204,2,.6),0 30px 60px -30px rgba(0,0,0,.85)}
+.oc.o3{background:linear-gradient(160deg,#1a86c9,#006aa7 60%,#00578b);color:#fff}
+.oc b{font:800 clamp(16px,1.5vw,20px)/1 "Inter Tight",Inter,sans-serif;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+.oc b svg{width:34px;height:26px;flex:none}
+.oc h3{font-size:clamp(16px,1.4vw,19px);margin:8px 0 4px}
+.oc p{font-size:clamp(13px,1.05vw,15px);opacity:.85;line-height:1.4}
+.ocap{position:absolute;left:0;top:0;max-width:24ch;font:600 clamp(15px,1.4vw,19px)/1.35 "Inter Tight",Inter,sans-serif}
+.ocap em{font-style:normal;color:var(--yel)}
+@media(max-width:860px){.orb{height:auto;display:grid;gap:14px}.orb svg.ring{display:none}.core,.oc{position:relative;left:auto!important;top:auto!important;transform:none!important;opacity:1}.core{margin:10px auto}.core p{opacity:1}.core .pin{display:none}.ocap{position:static}}
 </style>
-<section class="scene" id="s-traj" style="--n:4" data-t="Different realities">
+<section class="scene" id="s-traj" style="--n:3" data-t="Different realities">
 <div class="stage">
  <div class="head"><p class="kick">Annex · Different national realities</p><h2>One region, different development trajectories</h2></div>
  <div class="body">
-  <div class="cyc" id="cyc">
-   <svg class="wires" id="wires" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fecc02"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9fb6cc"/></marker></defs><g id="wg"></g><circle class="halo" id="halo" r="14"/><circle class="dot" id="dot" r="8"/></svg>
-   <div class="tc t1" data-k="T"><svg class="mi" viewBox="0 0 200 140" aria-hidden="true"><path class="ln" d="M14 112 L60 84 L100 96 L176 22 M150 22 h26 v26"/></svg><b>TRANSFORMING</b><h3>Economic and digital change</h3><p>Accountable innovation, responsible AI and inclusive growth.</p></div>
-   <div class="tc t2" data-k="C"><svg class="mi" viewBox="0 0 140 140" aria-hidden="true"><circle class="rg" cx="70" cy="70" r="56"/><circle class="rg" cx="70" cy="70" r="56"/><circle cx="70" cy="70" r="12" fill="#fecc02"/></svg><b>CRISIS</b><h3>Conflict and disruption</h3><p>Institutional continuity, local governance, prevention and dialogue.</p></div>
-   <div class="tc t3" data-k="R"><svg class="mi" viewBox="0 0 200 140" aria-hidden="true"><path class="arc" d="M14 120 Q100 0 186 120"/><path d="M6 122h188" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg><b>RECOVERING</b><h3>Transition and reconstruction</h3><p>Inclusive recovery, oversight, institutional reform and participation.</p></div>
-   <p class="ccap" data-b="2">Trajectories are not fixed: <em>a country can move through all three, in any direction.</em><small><span><i></i>Main path</span><span><i class="d"></i>Setback</span></small></p>
+  <div class="orb" id="orb">
+   <svg class="ring" id="ring" aria-hidden="true"><defs><linearGradient id="tg"><stop offset="0" stop-color="#fecc02" stop-opacity="0"/><stop offset="1" stop-color="#fecc02"/></linearGradient></defs><g id="rg"></g><path class="trail" id="trail"/><circle class="dot" id="odot" r="9"/></svg>
+   <p class="ocap" data-b="1">Trajectories are not fixed: <em>a country can move through all three.</em></p>
+   <div class="core"><span class="pin"></span><p><b>Regional investment</b>continuity through disruption, shared tools, peer expertise and national uptake.</p></div>
+   <div class="oc o1" data-a="-90"><b><svg viewBox="0 0 40 30"><path d="M3 25 L14 16 L22 20 L37 5 M29 5h8v8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>TRANSFORMING</b><h3>Economic and digital change</h3><p>Accountable innovation, responsible AI and inclusive growth.</p></div>
+   <div class="oc o2" data-a="30"><b><svg viewBox="0 0 40 30"><circle cx="20" cy="15" r="12" fill="none" stroke="#fecc02" stroke-width="3"/><circle cx="20" cy="15" r="4" fill="#fecc02"/></svg>CRISIS</b><h3>Conflict and disruption</h3><p>Institutional continuity, local governance, prevention and dialogue.</p></div>
+   <div class="oc o3" data-a="150"><b><svg viewBox="0 0 40 30"><path d="M3 26 Q20 0 37 26 M2 27h36" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>RECOVERING</b><h3>Transition and reconstruction</h3><p>Inclusive recovery, oversight, institutional reform and participation.</p></div>
   </div>
-  <p class="tband" data-b="3"><i></i>Regional investment: continuity through disruption, shared tools, peer expertise and national uptake.</p>
  </div>
  <p class="src">Source: UNDP inputs to Sweden’s future MENA regional strategy (Dec 2026).</p>
 </div>
@@ -681,33 +678,30 @@ addEventListener('keydown',e=>{if(e.target.closest('input,textarea,video'))retur
  if(e.key=='Home')to=0;if(e.key=='End')to=B[B.length-1];if(e.key=='Escape')document.body.classList.remove('mo');
  if(to!=null){e.preventDefault();scrollTo({top:to,behavior:reduce?'auto':'smooth'})}});
 
-/* trajectories cycle: wires between cards + travelling country dot */
-{const cyc=$('#cyc'),wg=$('#wg'),dot=$('#dot'),halo=$('#halo'),tj=$('#s-traj'),wires=$('#wires');
- const card=k=>$(`.tc[data-k="${k}"]`,cyc);let P={};
- const edge=(a,b,off)=>{const R=e=>({width:e.offsetWidth,height:e.offsetHeight,x:e.offsetLeft+e.offsetWidth/2,y:e.offsetTop+e.offsetHeight/2});const ra=R(a),rb=R(b);
-  const ca=[ra.x,ra.y],cb=[rb.x,rb.y];
-  const hit=(c,r,dx,dy)=>{const t=Math.min((r.width/2+14)/Math.abs(dx||1e-6),(r.height/2+14)/Math.abs(dy||1e-6));return [c[0]+dx*t,c[1]+dy*t]};
-  let dx=cb[0]-ca[0],dy=cb[1]-ca[1];const len=Math.hypot(dx,dy);dx/=len;dy/=len;
-  const nx=-dy,ny=dx;const s0=hit(ca,ra,dx+nx*off*.004,dy+ny*off*.004),e0=hit(cb,rb,-dx+nx*off*.004,-dy+ny*off*.004);
-  const mx=(s0[0]+e0[0])/2+nx*off,my=(s0[1]+e0[1])/2+ny*off;return `M${s0[0].toFixed(1)} ${s0[1].toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${e0[0].toFixed(1)} ${e0[1].toFixed(1)}`};
- const build=()=>{if(innerWidth<=860)return;const F=[['T','C'],['C','R'],['R','T']];let h='';
-  F.forEach(([a,b])=>{const d=edge(card(a),card(b),-46);h+=`<path class="fw1" id="p${a}${b}" d="${d}" marker-end="url(#ah)"/>`});
-  F.forEach(([a,b])=>{const d=edge(card(b),card(a),-34);h+=`<path class="bw1" id="p${b}${a}" d="${d}" marker-end="url(#ah2)"/>`});
-  wg.innerHTML=h;F.forEach(([a,b])=>{const pth=$('#p'+a+b,wg);pth.style.setProperty('--L',pth.getTotalLength());const f=document.createElementNS('http://www.w3.org/2000/svg','path');f.setAttribute('class','flow');f.setAttribute('d',pth.getAttribute('d'));wg.append(f)});
-  P={};$$('path[id]',wg).forEach(p=>P[p.id.slice(1)]=p)};
- new ResizeObserver(build).observe(cyc);build();
- const route=['TC','CR','RT','TC','CR','RC','CR','RT'];let seg=0,t0=null,pause=0,last='T';
- const here=k=>$$('.tc',cyc).forEach(c=>c.classList.toggle('here',c.dataset.k==k));
- const loop=ts=>{requestAnimationFrame(loop);const st=+(tj.dataset.st||0);const go=st>=2&&tj.classList.contains('live')&&innerWidth>860;cyc.classList.toggle('go',go);wires.classList.toggle('on',st>=1&&tj.classList.contains('live'));
-  if(!go){here(null);t0=null;return}
-  const id=route[seg],p=P[id];if(!p)return;if(t0===null){t0=ts;here(id[0])}
-  const dur=id=='RC'||id=='CR'&&route[seg-1]=='RC'?1500:2100;
-  if(ts<pause)return;
-  let k=Math.min(1,(ts-t0)/dur);const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;const L=p.getTotalLength(),pt=p.getPointAtLength(e*L);
-  dot.setAttribute('cx',pt.x);dot.setAttribute('cy',pt.y);halo.setAttribute('cx',pt.x);halo.setAttribute('cy',pt.y);halo.setAttribute('r',(12+Math.sin(ts/180)*4).toFixed(1));
-  if(k>.15&&k<.9)here(null);
-  if(k>=1){here(id[1]);seg=(seg+1)%route.length;t0=ts+1100;pause=ts+1100}};
- if(!reduce)requestAnimationFrame(loop);else{wires.classList.add('on')}
+/* trajectories orbit: continuous ring, centre circle, travelling country dot */
+{const orb=$('#orb'),rg=$('#rg'),dot=$('#odot'),trail=$('#trail'),tj=$('#s-traj');let G=null;
+ const cards=$$('.oc',orb);
+ const lay=()=>{if(innerWidth<=860){G=null;return}const W=orb.clientWidth,H=orb.clientHeight,cx=W/2,cy=H*.54,rx=Math.min(W*.36,460),ry=H*.39;G={cx,cy,rx,ry};
+  orb.style.setProperty('--cy',(cy/H*100)+'%');
+  cards.forEach(c=>{const a=+c.dataset.a*Math.PI/180;c.style.left=(cx+rx*Math.cos(a))+'px';c.style.top=(cy+ry*Math.sin(a))+'px'});
+  const P=(t)=>[cx+rx*Math.cos(t),cy+ry*Math.sin(t)];
+  let ch='';[-30,90,210].forEach(d=>{const t=d*Math.PI/180,[x,y]=P(t),dx=-rx*Math.sin(t),dy=ry*Math.cos(t),ang=Math.atan2(dy,dx)*180/Math.PI;ch+=`<path class="chev" d="M-7 -7 L5 0 L-7 7z" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(1)})"/>`});
+  let sp='';cards.forEach(c=>{const a=+c.dataset.a*Math.PI/180;sp+=`<line class="spoke" x1="${cx}" y1="${cy}" x2="${(cx+rx*Math.cos(a)).toFixed(1)}" y2="${(cy+ry*Math.sin(a)).toFixed(1)}"/>`});
+  rg.innerHTML=`${sp}<ellipse class="glow" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/><ellipse class="rtrack" id="trk" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/><ellipse class="flow" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/>${ch}`;
+  const trk=$('#trk',rg);trk.style.setProperty('--L',trk.getTotalLength())};
+ new ResizeObserver(lay).observe(orb);lay();
+ let ang=-Math.PI/2,lt=null;
+ const loop=ts=>{requestAnimationFrame(loop);const st=+(tj.dataset.st||0),live=tj.classList.contains('live');
+  orb.dataset.c=st>=2&&live?1:0;const go=st>=1&&live&&G;orb.classList.toggle('go',!!go);
+  if(!go){cards.forEach(c=>c.classList.remove('here'));lt=null;return}
+  const dt=lt?Math.min(50,ts-lt):0;lt=ts;
+  /* slow down near each card so it "stays" there a moment */
+  const near=cards.map(c=>{let d=Math.abs(((ang*180/Math.PI-c.dataset.a)%360+540)%360-180);return d});const m=Math.min(...near);
+  const speed=m<10?.00022:.0011;ang+=dt*speed;
+  const P=t=>[G.cx+G.rx*Math.cos(t),G.cy+G.ry*Math.sin(t)];const [x,y]=P(ang);dot.setAttribute('cx',x);dot.setAttribute('cy',y);
+  let d='';for(let k=0;k<=24;k++){const t=ang-.55+k*.55/24,[a,b]=P(t);d+=(k?'L':'M')+a.toFixed(1)+' '+b.toFixed(1)}trail.setAttribute('d',d);
+  cards.forEach((c,i)=>c.classList.toggle('here',near[i]<12))};
+ if(!reduce)requestAnimationFrame(loop);
 }
 
 /* cursor */
