@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Democratic governance in a changing region</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cinematic and confident, a film premiere for a donor partnership.
+   IDEA: a title sequence; each chapter pins to the screen and one idea at a time takes the stage.
+   PICTURE: full-screen figures, dot matrices, rings and the ASPIRE film itself, scrubbed by scrolling.
+   COLOUR and TYPE: Sweden's deep blue and yellow on night blue; Inter Tight display, Inter text.
+   LAYOUT: tall scenes with a sticky full-screen stage; no boxes, only type, rules and light. */
+:root{color-scheme:dark;--bg:#021a33;--blue:#006aa7;--blue2:#0d4f8b;--yel:#fecc02;--ink:#f3f6fa;--mute:#9fb6cc;--line:rgba(159,182,204,.22)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif,Inter,sans-serif;font-weight:700;line-height:1.04;letter-spacing:-.02em;text-wrap:balance;margin:0}
+p{margin:0}
+.scene{position:relative;height:calc(100vh + var(--n,1)*72vh)}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;padding:clamp(64px,9vh,96px) max(6vw,22px) clamp(28px,5vh,48px)}
+.head{max-width:1240px;width:100%;margin:0 auto}
+.body{flex:1;max-width:1240px;width:100%;margin:0 auto;display:flex;flex-direction:column;justify-content:center;position:relative}
+.kick{font-size:14px;font-weight:600;color:var(--yel);margin-bottom:12px}
+h2{font-size:clamp(30px,4vw,54px);max-width:22ch}
+.src{max-width:1240px;width:100%;margin:0 auto;font-size:13px;color:var(--mute);opacity:.8}
+[data-b],[data-o]{opacity:0;transform:translateY(46px);filter:blur(10px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1),filter .9s}
+[data-b].on,[data-o].on{opacity:1;transform:none;filter:none}
+.zoom{transform:scale(.82)}.left{transform:translateX(-70px)}
+.stack{display:grid}.stack>*{grid-area:1/1}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.w>span{display:inline-block;transform:translateY(110%);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.live .w>span{transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.aura{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(120% 80% at 50% 120%,#06325f,transparent 60%),var(--bg)}
+.aura i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:drift 22s ease-in-out infinite alternate}
+.aura i:nth-child(1){width:60vw;height:60vw;left:-15vw;top:-20vw;background:#0b5aa0}
+.aura i:nth-child(2){width:40vw;height:40vw;right:-10vw;top:30vh;background:#0a3f78;animation-duration:28s}
+.aura i:nth-child(3){width:26vw;height:26vw;left:40vw;bottom:-12vw;background:rgba(254,204,2,.28);animation-duration:18s}
+@keyframes drift{to{transform:translate(8vw,6vh) scale(1.15)}}
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 0;transform:scaleX(0);background:var(--yel);z-index:30}
+#chap{position:fixed;left:max(6vw,22px);bottom:18px;z-index:30;font-size:13px;color:var(--mute);display:flex;gap:10px;align-items:center;pointer-events:none}
+#chap b{color:var(--yel);font-weight:600}
+#rail{position:fixed;right:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:9px;z-index:30}
+#rail button{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--yel);box-shadow:0 0 0 1px rgba(2,26,51,.45);background:transparent;padding:0;cursor:pointer;transition:transform .3s,background .3s}
+#rail button.on{background:var(--yel);transform:scale(1.4)}
+#mbtn{position:fixed;top:16px;right:16px;z-index:31;width:46px;height:46px;border-radius:50%;border:0;background:var(--yel);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 2px rgba(2,26,51,.55)}
+#mbtn i,#mbtn i::before,#mbtn i::after{display:block;width:18px;height:2px;background:#021a33;position:relative;transition:transform .3s}
+#mbtn i::before,#mbtn i::after{content:"";position:absolute;left:0}#mbtn i::before{top:-6px}#mbtn i::after{top:6px}
+.mo #mbtn i{background:transparent}.mo #mbtn i::before{transform:translateY(6px) rotate(45deg)}.mo #mbtn i::after{transform:translateY(-6px) rotate(-45deg)}
+#menu{position:fixed;inset:0;z-index:29;background:rgba(2,20,40,.96);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .4s}
+.mo #menu{opacity:1;pointer-events:auto}
+#menu ol{list-style:none;margin:0;padding:24px;columns:2;column-gap:60px;counter-reset:m}
+#menu li{counter-increment:m;break-inside:avoid}
+#menu a{display:flex;gap:14px;align-items:baseline;padding:9px 0;color:var(--ink);text-decoration:none;font:600 clamp(18px,2vw,24px) "Inter Tight",Inter,system-ui,sans-serif}
+#menu a::before{content:counter(m);font:600 13px Inter;color:var(--yel);width:22px}
+#menu a:hover{color:var(--yel)}
+#cur{position:fixed;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border:1.5px solid var(--yel);border-radius:50%;pointer-events:none;z-index:40;transition:width .3s,height .3s,margin .3s,background .3s,opacity .3s;opacity:0}
+#cur.big{width:60px;height:60px;margin:-30px 0 0 -30px;background:rgba(254,204,2,.12)}
+@media(max-width:700px){#rail,#chap{display:none}#menu ol{columns:1}}
+@media(hover:none),(pointer:coarse){#cur{display:none}}
+</style>
+<div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
+<div id="bar"></div><div id="chap"><b id="chapN"></b><span id="chapT"></span></div>
+<nav id="rail" aria-label="Chapters"></nav>
+<button id="mbtn" aria-label="Chapters"><i></i></button><div id="menu"><ol id="mlist"></ol></div>
+<div id="cur" aria-hidden="true"></div>
+
+<!-- 1 COVER -->
+<style>
+#s-cover .stage{justify-content:center;padding-bottom:9vh}
+#s-cover video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32;scale:calc(1 + var(--t,0)*.25)}
+#s-cover .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(2,26,51,.96) 20%,rgba(2,26,51,.55) 70%,rgba(2,26,51,.3)),linear-gradient(0deg,var(--bg),transparent 40%)}
+#s-cover .body{flex:none;transform:translateY(calc(var(--t,0)*-14vh));opacity:calc(1 - var(--t,0)*1.3)}
+#s-cover h1{font-size:clamp(46px,7.4vw,108px);font-weight:800;max-width:12ch;line-height:.98}
+#s-cover h1 em{font-style:normal;color:var(--yel)}
+#s-cover .sub{font-size:clamp(18px,1.8vw,23px);color:#d7e2ee;max-width:46ch;margin-top:26px}
+#s-cover .who{margin-top:36px;padding-left:18px;border-left:3px solid var(--yel)}
+#s-cover .who b{display:block;font-size:18px}#s-cover .who span{color:var(--mute);font-size:15px}
+.flag{position:absolute;right:6vw;bottom:9vh;width:120px;height:120px}
+.flag circle{fill:none;stroke:var(--yel);stroke-width:1.5;stroke-dasharray:380;stroke-dashoffset:380;animation:dr 2.4s 1s ease forwards}
+.flag path{stroke:var(--yel);stroke-width:1.5;stroke-dasharray:120;stroke-dashoffset:120;animation:dr 1.6s 1.8s ease forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.cue{position:absolute;left:50%;bottom:26px;width:2px;height:48px;background:linear-gradient(var(--yel),transparent);animation:cue 2s ease-in-out infinite;opacity:calc(1 - var(--t,0)*4)}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:700px){.flag{display:none}}
+</style>
+<section class="scene" id="s-cover" style="--n:1" data-t="Opening">
+<div class="stage">
+ <video src="aspire.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video><div class="veil"></div>
+ <div class="body">
+  <p class="kick" data-b="0">Embassy of Sweden, Amman · 7 December 2026</p>
+  <h1>Democratic governance in a <em>changing region</em></h1>
+  <p class="sub" data-b="0">The strategic value of Sweden’s partnership with UNDP in the Arab States</p>
+  <div class="who" data-b="0"><b>Najia Hashemee</b><span>Advisor, Democratic Institutions and Processes in the Digital Era, UNDP</span></div>
+ </div>
+ <svg class="flag" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56"/><path d="M42 4v112M4 60h112"/></svg>
+ <div class="cue"></div>
+</div>
+</section>
+
+<!-- 2 PRESSURES -->
+<style>
+.idx{position:absolute;left:0;top:50%;transform:translateY(-50%);list-style:none;margin:0;padding:0;display:grid;gap:10px;width:230px}
+.idx li{font-size:14px;color:var(--mute);padding-left:16px;border-left:2px solid var(--line);transition:color .4s,border-color .4s}
+.idx li.act{color:var(--ink);border-color:var(--yel)}
+.pr{padding-left:290px}
+.pr .tag{font-size:15px;font-weight:600;color:var(--yel)}
+.giant{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:800;font-size:clamp(76px,13vw,190px);line-height:.9;letter-spacing:-.04em;margin:10px 0 18px;white-space:nowrap}
+.pr p{font-size:clamp(18px,1.7vw,22px);max-width:40ch;color:#d7e2ee}
+.pr .ex{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);color:var(--mute);font-size:16px;max-width:52ch}
+.intro{text-align:left}
+.intro h2{font-size:clamp(40px,6vw,86px);max-width:16ch}
+.intro .lede{font-size:clamp(18px,1.8vw,24px);color:var(--mute);margin-top:22px;max-width:44ch}
+@media(max-width:860px){.idx{display:none}.pr{padding-left:0}}
+</style>
+<section class="scene" style="--n:7" data-t="Regional dynamics">
+<div class="stage">
+ <div class="body stack">
+  <div class="intro" data-o="0"><p class="kick">Regional dynamics</p><h2>MENA faces overlapping development pressures</h2><p class="lede">Conflict, exclusion and digital change test the state–citizen relationship.</p></div>
+  <div data-b="1" style="align-self:center;width:100%">
+   <ol class="idx"><li data-a="1">Conflict and recovery</li><li data-a="2">Economic and demographic pressures</li><li data-a="3">Accountability and representation</li><li data-a="4">Climate and shared resources</li><li data-a="5">Digital and AI transformation</li><li data-a="6">Regional and global alignments</li></ol>
+   <div class="stack">
+    <div class="pr" data-o="1"><span class="tag">Conflict and recovery</span><div class="giant"><span data-c="17.8" data-d="1"></span>m+</div><p>Forcibly displaced or stateless across MENA (mid-2025).</p><p class="ex">Reconstruction decisions influence who regains a stake.</p></div>
+    <div class="pr" data-o="2"><span class="tag">Economic and demographic pressures</span><div class="giant">−<span data-c="2.1" data-d="1"></span>%</div><p>Projected 2026 growth in MENAAP (incl. Afghanistan and Pakistan), vs 3.3% in 2025.</p><p class="ex">Weak job creation tests the social contract, particularly for youth and women.</p></div>
+    <div class="pr" data-o="3"><span class="tag">Accountability and representation</span><div class="giant"><span data-c="5.3" data-d="1"></span>/10</div><p>Perceived ability to criticise governments (AOI 2025 survey).</p><p class="ex">Governance determines whether resources serve people’s priorities.</p></div>
+    <div class="pr" data-o="4"><span class="tag">Climate and shared resources</span><div class="giant">&lt;<span data-c="500"></span> m³</div><p>Water per person annually in MENA, projected by 2030.</p><p class="ex">Allocation, affordability and cross-border coordination make water a governance issue.</p></div>
+    <div class="pr" data-o="5"><span class="tag">Digital and AI transformation</span><div class="giant"><span data-c="74"></span>%</div><p>Internet use in Arab States, 2026; urban 77%, rural 56%.</p><p class="ex">New opportunities for services and participation, alongside unequal readiness.</p></div>
+    <div class="pr" data-o="6"><span class="tag">Regional and global alignments</span><div class="giant">−<span data-c="23.1" data-d="1"></span>%</div><p>Global ODA in 2025 (real terms; DAC and associates).</p><p class="ex">Challenges travel across MENA into the Red Sea, Horn of Africa and Sahel.</p></div>
+   </div>
+  </div>
+ </div>
+ <p class="src">Sources: UNHCR (mid-2025); World Bank (Oct 2026; 2023 water report); AOI 2025; ITU Facts and Figures 2026; OECD (Apr 2026).</p>
+</div>
+</section>
+
+<!-- 3 TRAJECTORIES -->
+<style>
+.ghost{position:absolute;left:50%;top:84%;transform:translate(-50%,-50%);font:800 clamp(80px,15vw,230px) "Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px rgba(254,204,2,.22);white-space:nowrap;pointer-events:none}
+[data-o].ghost{transform:translate(-50%,-40%)}[data-o].ghost.on{transform:translate(-50%,-50%)}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,48px);position:relative}
+.cols3>div{border-top:2px solid var(--line);padding-top:22px;transition:border-color .5s,opacity .9s,transform 1.1s,filter .9s}
+.cols3>div.act{border-color:var(--yel)}
+.cols3 b{font:700 13px Inter;letter-spacing:.08em;color:var(--yel)}
+.cols3 h3{font-size:clamp(24px,2.6vw,36px);margin:10px 0 12px}
+.cols3 p{color:var(--mute);font-size:17px}
+.band{margin-top:clamp(28px,5vh,56px);font:600 clamp(17px,1.6vw,21px) "Inter Tight",Inter,system-ui,sans-serif;color:var(--yel);max-width:1240px}
+@media(max-width:800px){.cols3{grid-template-columns:1fr;gap:14px}.cols3 h3{margin:4px 0}}
+</style>
+<section class="scene" style="--n:3" data-t="Different realities">
+<div class="stage">
+ <div class="head"><p class="kick">Annex · Different national realities</p><h2>One region, different development trajectories</h2></div>
+ <div class="body">
+  <div class="ghost" data-o="0">TRANSFORMING</div><div class="ghost" data-o="1">RECOVERING</div><div class="ghost" data-o="2">CRISIS</div>
+  <div class="cols3">
+   <div data-b="0" data-a="0"><b>TRANSFORMING</b><h3>Economic and digital change</h3><p>Accountable innovation, responsible AI and inclusive growth.</p></div>
+   <div data-b="1" data-a="1"><b>RECOVERING</b><h3>Transition and reconstruction</h3><p>Inclusive recovery, oversight, institutional reform and participation.</p></div>
+   <div data-b="2" data-a="2"><b>CRISIS</b><h3>Conflict and disruption</h3><p>Institutional continuity, local governance, prevention and dialogue.</p></div>
+  </div>
+  <p class="band" data-b="2">Regional investment: continuity through disruption, shared tools, peer expertise and national uptake.</p>
+ </div>
+ <p class="src">Source: UNDP inputs to Sweden’s future MENA regional strategy (Dec 2026).</p>
+</div>
+</section>
+
+<!-- 4 REGIONAL MOMENT -->
+<style>
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,44px)}
+.row3 .lab{font:600 15px Inter;color:var(--yel);grid-column:1/-1;margin-bottom:-6px}
+.st .n{font:800 clamp(48px,6vw,84px)/1 "Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.03em;white-space:nowrap}
+.st p{color:#d7e2ee;font-size:16px;margin-top:8px}
+.st small{display:block;color:var(--mute);font-size:13px;margin-top:6px}
+.mtr{height:5px;background:var(--line);border-radius:3px;margin-top:14px;overflow:hidden}
+.mtr i{display:block;height:100%;width:0;background:var(--yel);border-radius:3px;transition:width 1.6s cubic-bezier(.2,.7,.2,1) .4s}
+.on .mtr i{width:var(--w)}
+.mtr.cmp i{background:var(--mute);transition-delay:1.2s}
+.cmpt{font-size:14px;color:var(--mute);margin-top:6px}.cmpt b{color:var(--ink)}
+.ex .n{color:#bcd3e8}
+.gap{height:clamp(26px,5vh,54px)}
+@media(max-width:800px){.row3{grid-template-columns:1fr;gap:12px}.st .n{font-size:44px}}
+</style>
+<section class="scene" style="--n:2" data-t="The regional moment">
+<div class="stage">
+ <div class="head"><p class="kick">The regional moment</p><h2>Democratic aspirations, untapped potential</h2></div>
+ <div class="body">
+  <div class="row3" data-b="0">
+   <span class="lab">Aspiration</span>
+   <div class="st"><div class="n"><span data-c="68"></span>%</div><div class="mtr"><i style="--w:68%"></i></div><p>Support a democratic system</p><small>Arab Opinion Index 2025</small></div>
+   <div class="st"><div class="n"><span data-c="55"></span>%</div><div class="mtr"><i style="--w:55%"></i></div><p>Neither affiliated with a party nor represented by a political group</p><small>Arab Opinion Index 2025</small></div>
+   <div class="st"><div class="n"><span data-c="54"></span>%</div><div class="mtr"><i style="--w:54%"></i></div><p>Social media account holders engaging with politics online</p><small>Arab Opinion Index 2025</small></div>
+  </div>
+  <div class="gap"></div>
+  <div class="row3 ex" data-b="1">
+   <span class="lab">Exclusion</span>
+   <div class="st"><div class="n"><span data-c="26.2" data-d="1"></span>%</div><div class="mtr"><i style="--w:26.2%"></i></div><div class="mtr cmp"><i style="--w:12.4%"></i></div><p class="cmpt"><b>12.4%</b> global youth unemployment, 2025</p><p>Youth unemployment in Arab States; Northern Africa: 22.6%</p><small>ILO, 2025 estimates</small></div>
+   <div class="st"><div class="n"><span data-c="45.2" data-d="1"></span>%</div><div class="mtr"><i style="--w:45.2%"></i></div><div class="mtr cmp"><i style="--w:20.5%"></i></div><p class="cmpt"><b>20.5%</b> young men in Arab States</p><p>Young women not in employment, education or training in Arab States</p><small>ILO, 2025 estimates</small></div>
+   <div class="st"><div class="n">~<span data-c="19"></span>%</div><div class="mtr"><i style="--w:19%"></i></div><div class="mtr cmp"><i style="--w:48%"></i></div><p class="cmpt"><b>48%</b> worldwide, 2023</p><p>Female labour force participation in MENA</p><small>World Bank, 2023 data</small></div>
+  </div>
+ </div>
+ <p class="src">Sources: AOI 2025 (15 countries; question-specific coverage); ILO GET Youth 2026 (2025 data); World Bank (2023 data).</p>
+</div>
+</section>
+
+<!-- 5 GOVERNANCE -->
+<style>
+.tiers{display:grid;gap:0;position:relative;padding-left:34px}
+.tiers::before{content:"";position:absolute;left:8px;top:14px;bottom:14px;width:2px;background:var(--yel);transform-origin:top;transform:scaleY(calc(var(--s,0)/2));transition:transform 1s}
+.tier{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line);position:relative}
+.tier::before{content:"";position:absolute;left:-32px;top:24px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--yel)}
+.tier b{font:700 13px Inter;letter-spacing:.08em;color:var(--yel)}
+.tier h3{font-size:clamp(22px,2.2vw,30px)}
+.tier p{color:var(--mute)}
+.flows{display:grid;gap:12px;margin-top:22px}
+.flowrow{display:grid;grid-template-columns:170px minmax(0,1fr);gap:18px;align-items:center}
+.flowrow .dir{font-weight:700;font-size:14px;padding:8px 14px;border-radius:30px;text-align:center;background:var(--yel);color:#021a33}
+.flowrow .dir.up{background:var(--blue);color:#fff}
+.fl{display:flex;gap:10px;flex-wrap:wrap}
+.fl span{border:1px solid var(--line);border-radius:30px;padding:8px 15px;font-size:15px}
+.band2{margin-top:22px;font:600 clamp(17px,1.6vw,21px) "Inter Tight",Inter,system-ui,sans-serif}.band2 b{color:var(--yel);font-weight:600}
+@media(max-width:800px){.tier{grid-template-columns:1fr;gap:4px}.flowrow{grid-template-columns:1fr}.flowrow .dir{width:max-content}}
+</style>
+<section class="scene" style="--n:4" data-t="UNDP’s governance work">
+<div class="stage">
+ <div class="head"><p class="kick">UNDP’s governance work</p><h2>Global expertise, regional cooperation, national results</h2></div>
+ <div class="body">
+  <div class="tiers">
+   <div class="tier left" data-b="0"><b>GLOBAL</b><h3>UNDP Strategic Plan / G4PP</h3><p>Effective governance; gender equality and digital/AI transformation; global tools and expertise.</p></div>
+   <div class="tier left" data-b="1"><b>REGIONAL</b><h3>ASPIRE / RBAS</h3><p>Sida Phase III (2025–29): regional institutions, inclusive leadership and digital governance.</p></div>
+   <div class="tier left" data-b="2"><b>NATIONAL</b><h3>Country offices and national partners</h3><p>Country-led reforms, adapted to political, institutional and conflict contexts.</p></div>
+  </div>
+  <div class="flows" data-b="3">
+   <div class="flowrow"><span class="dir">Global → National</span><div class="fl"><span>Global tools brought into the region</span><span>Shared capacity with regional organisations</span><span>Country offices apply them nationally</span></div></div>
+   <div class="flowrow"><span class="dir up">National → Global</span><div class="fl"><span>Jordan’s youth volunteering informs regional work</span><span>INE Mexico’s expertise reaches Jordan</span><span>Morocco’s national Academy attracts AECID funding</span></div></div>
+  </div>
+  <p class="band2" data-b="3"><b>Regional value:</b> continuity through disruption, shared expertise, standards and national uptake.</p>
+ </div>
+ <p class="src">Sources: UNDP Strategic Plan and RBAS Regional Programme 2026–2029; ASPIRE.</p>
+</div>
+</section>
+
+<!-- 6 DIGITAL TRUST -->
+<style>
+.dm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,80px);align-items:center}
+.dm .tag{font:600 15px Inter;color:var(--yel)}
+.dm .giant{color:var(--ink)}
+.dm p{font-size:clamp(18px,1.7vw,22px);color:#d7e2ee;max-width:38ch}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(6px,.8vw,10px);width:clamp(200px,28vw,340px)}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--line);transition:background .4s,transform .4s}
+.on .dots i.f{background:var(--yel);transform:scale(1.08)}
+.chip{width:clamp(200px,26vw,320px);height:auto}
+.chip *{fill:none;stroke:var(--yel);stroke-width:2;stroke-dasharray:300;stroke-dashoffset:300;transition:stroke-dashoffset 2s ease .3s}
+.on .chip *{stroke-dashoffset:0}
+@media(max-width:800px){.dm{grid-template-columns:1fr}.dots,.chip{width:180px}}
+</style>
+<section class="scene" style="--n:3" data-t="Digital participation">
+<div class="stage">
+ <div class="head"><p class="kick">Annex · Digital participation and trust</p><h2 style="max-width:26ch">Digital transformation is reshaping the relationship between citizens and institutions</h2></div>
+ <div class="body stack">
+  <div class="dm" data-o="0"><div><span class="tag">Informed participation</span><div class="giant"><span data-c="59"></span>%</div><p>Of surveyed social media users distrust news and information on these platforms, despite new opportunities for civic engagement.</p></div><div class="dots" data-p="59"></div></div>
+  <div class="dm" data-o="1"><div><span class="tag">Safe participation</span><div class="giant"><span data-c="45"></span>%</div><p>Of comments on monitored posts containing electoral violence against women endorsed or encouraged it (Jordan 2024).</p></div><div class="dots" data-p="45"></div></div>
+  <div class="dm" data-o="2"><div><span class="tag">Institutional readiness</span><div class="giant">AI</div><p>AI requires governance, skills, data, cybersecurity and rights safeguards.</p></div><svg class="chip" viewBox="0 0 120 120" aria-hidden="true"><rect x="30" y="30" width="60" height="60" rx="6"/><rect x="46" y="46" width="28" height="28"/><path d="M42 14v16M60 14v16M78 14v16M42 90v16M60 90v16M78 90v16M14 42h16M14 60h16M14 78h16M90 42h16M90 60h16M90 78h16"/></svg></div>
+ </div>
+ <p class="src">Sources: Arab Opinion Index 2025; IEC–UNDP eMonitor+ report, Jordan 2024 elections (44.53%, rounded); UNDP AI landscape analysis 2026.</p>
+</div>
+</section>
+
+<!-- 7 FILM -->
+<style>
+#s-film .head{text-align:center}
+#s-film h2{max-width:none;font-size:clamp(34px,5vw,70px)}
+#s-film .lede{color:var(--mute);font-size:clamp(17px,1.6vw,21px);margin-top:10px}
+.film{position:relative;width:min(100%,calc(58vh * 848 / 480));margin:clamp(16px,3vh,30px) auto 0;border-radius:10px;overflow:hidden;background:#000;box-shadow:0 40px 100px -30px rgba(0,0,0,.8),0 0 0 1px rgba(254,204,2,.25);scale:calc(.62 + min(var(--t,0)*2.2,1)*.38)}
+.film video{display:block;width:100%;aspect-ratio:848/480;background:#000}
+.play{position:absolute;inset:0;margin:auto;width:96px;height:96px;border-radius:50%;border:0;background:var(--yel);cursor:pointer;display:grid;place-items:center;animation:ping 2.2s infinite;transition:transform .3s,opacity .4s}
+.play svg{width:38px;height:38px;margin-left:5px}.play:hover{transform:scale(1.08)}
+.film.on .play{opacity:0;pointer-events:none}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(254,204,2,.6)}70%,100%{box-shadow:0 0 0 28px rgba(254,204,2,0)}}
+.fbot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:center;max-width:1100px;width:100%;margin:clamp(14px,3vh,28px) auto 0}
+.yr{font:800 clamp(48px,6vw,86px)/1 "Inter Tight",Inter,system-ui,sans-serif;color:var(--yel);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.tl{position:relative;height:30px}
+.tl .ax{position:absolute;left:0;right:0;top:8px;height:2px;background:var(--line)}
+.tl .fx{position:absolute;left:0;top:8px;height:2px;background:var(--yel);width:calc(min(var(--t,0)*1.8,1)*100%)}
+.tl .tk{position:absolute;top:2px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:2px solid var(--yel)}
+.tl .tk span{position:absolute;top:18px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--mute)}
+.trio{display:flex;gap:clamp(12px,2vw,30px);flex-wrap:wrap;margin-top:22px;font:600 clamp(17px,1.8vw,24px) "Inter Tight",Inter,system-ui,sans-serif}
+.trio span{opacity:.25;transition:opacity .7s}.on .trio span{opacity:1}.on .trio span:nth-child(2){transition-delay:.5s}.on .trio span:nth-child(3){transition-delay:1s;color:var(--yel)}
+@media(max-width:700px){.fbot{grid-template-columns:1fr}}
+</style>
+<section class="scene" id="s-film" style="--n:2" data-t="Staying engaged">
+<div class="stage">
+ <div class="head"><p class="kick">ASPIRE · 2014–2026</p><h2>The power of staying engaged</h2><p class="lede">Twelve years of Swedish partnership</p></div>
+ <div class="film" id="film"><video id="vid" src="aspire.mp4" poster="poster.jpg" preload="metadata" playsinline></video><button class="play" id="play" aria-label="Play film"><svg viewBox="0 0 40 40"><path d="M13 9l18 11-18 11z" fill="#021a33"/></svg></button></div>
+ <div class="fbot"><div class="yr" id="yr">2014</div><div><div class="tl" id="tl"><div class="ax"></div><div class="fx"></div></div><div data-b="1" style="transform:none;filter:none"><div class="trio"><span>Regional investment.</span><span>National impact.</span><span>Global value.</span></div></div></div></div>
+</div>
+</section>
+
+<!-- 8 INSTITUTIONS -->
+<style>
+.inst h3{font-size:clamp(30px,3.6vw,52px);margin:0 0 6px;font-weight:800}
+.inst .ab{font-size:14px;color:var(--yel);font-weight:600;margin-bottom:14px}
+.inst p{color:var(--mute)}
+.inst .res{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);color:var(--ink);font:600 clamp(17px,1.5vw,20px)/1.35 "Inter Tight",Inter,system-ui,sans-serif}
+.inst .res::before{content:"✓";color:var(--yel);margin-right:8px}
+</style>
+<section class="scene" style="--n:3" data-t="Regional institutions">
+<div class="stage">
+ <div class="head"><p class="kick">Regional institutions</p><h2>What Sweden helped build, the region increasingly owns</h2></div>
+ <div class="body">
+  <div class="cols3 inst">
+   <div data-b="0" class="zoom" data-a="0"><h3>ArabEMBs</h3><div class="ab">Arab Electoral Management Bodies</div><p>12 member institutions, from six founders; Secretariat and women’s and youth networks.</p><p class="res">Adopted Strategic Framework and Workplan 2026–2029.</p></div>
+   <div data-b="1" class="zoom" data-a="1"><h3>League of Arab States</h3><div class="ab">Electoral Affairs Department</div><p>Regional knowledge hub and biennial EMB forum.</p><p class="res">Institutionalised regional dialogue and member-state services.</p></div>
+   <div data-b="2" class="zoom" data-a="2"><h3>ANNHRI</h3><div class="ab">Arab Network of National Human Rights Institutions</div><p>Electoral rights, inclusion and rights monitoring.</p><p class="res">Stronger links between rights institutions and electoral bodies.</p></div>
+  </div>
+ </div>
+ <p class="src">Sources: ASPIRE programme reporting; UNDP–Sida Phase III launch, 2025; internal institutional records.</p>
+</div>
+</section>
+
+<!-- 9 ACADEMY -->
+<style>
+.acad{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:clamp(24px,5vw,80px);align-items:center}
+.acad .bn{display:grid;gap:clamp(10px,3vh,28px)}
+.acad .bn .giant{font-size:clamp(70px,10vw,150px);margin:0;color:var(--yel)}
+.acad .bn p{color:#d7e2ee;font-size:18px;margin-top:-4px}
+.acad .bn small{color:var(--mute);font-size:13px}
+.steps{display:grid;gap:clamp(12px,2.6vh,24px)}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px}
+.step i{width:44px;height:44px;border-radius:50%;border:2px solid var(--yel);display:grid;place-items:center;font-style:normal;font-weight:700;color:var(--yel)}
+.step h3{font-size:clamp(20px,2vw,26px);margin-bottom:4px}.step p{color:var(--mute)}
+.ipu{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:clamp(18px,3.5vh,34px)}
+.seats{display:grid;grid-template-columns:repeat(20,11px);gap:4px}
+.seats b{width:11px;height:11px;border-radius:50%;background:var(--line);transition:background .4s}
+.on .seats b.w{background:var(--yel)}
+.ipu span{font-weight:600;max-width:52ch}.ipu em{font-style:normal;color:var(--yel)}
+@media(max-width:860px){.acad{grid-template-columns:1fr}.acad .bn{grid-template-columns:1fr 1fr}.acad .bn .giant{font-size:60px}}
+</style>
+<section class="scene" style="--n:4" data-t="Women’s Leadership Academy">
+<div class="stage">
+ <div class="head"><p class="kick">Women’s Leadership Academy</p><h2>Regional roots, global reach</h2></div>
+ <div class="body">
+  <div class="acad">
+   <div class="bn" data-b="0"><div><div class="giant">~<span data-c="300"></span></div><p>women leaders</p></div><div><div class="giant">~<span data-c="60"></span></div><p>countries represented</p></div><small>Global UNDP–DPPA initiative</small></div>
+   <div class="steps">
+    <div class="step left" data-b="1"><i>1</i><div><h3>National ownership</h3><p>Moroccan alumnae lead the national Academy, supported by AECID.</p></div></div>
+    <div class="step left" data-b="2"><i>2</i><div><h3>MENA–Latin America exchange</h3><p>Panama regional Academy and Jamaica civil-service pilot: two-way learning with MENA.</p></div></div>
+    <div class="step left" data-b="3"><i>3</i><div><h3>Next for MENA</h3><p>Proposed Levant Academy in Jordan: cross-sector leadership for conflict, recovery and digital change.</p></div></div>
+   </div>
+  </div>
+  <div class="ipu" data-b="3"><div class="seats" id="seats" aria-hidden="true"></div><span>Women hold <em>16.4%</em> of MENA parliamentary seats (IPU, all chambers, 1 Nov 2026).</span></div>
+ </div>
+ <p class="src">Sources: ASPIRE programme reporting and Academy internal reach estimates (Nov 2026).</p>
+</div>
+</section>
+
+<!-- 10 DIGITAL SHIFT -->
+<style>
+.trackw{overflow:visible}
+.track{display:flex;gap:clamp(18px,3vw,40px);transform:translateX(calc(min(var(--s,0),3) * -1 * (min(46vw,560px) + clamp(18px,3vw,40px))));transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.track>div{flex:none;width:min(46vw,560px);border-top:2px solid var(--line);padding-top:22px;transition:border-color .5s,opacity .6s;opacity:.35}
+.track>div.act{border-color:var(--yel);opacity:1}
+.track h3{font-size:clamp(24px,2.6vw,36px);margin-bottom:14px}
+.track p{color:#d7e2ee;font-size:clamp(16px,1.4vw,19px)}
+.pp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:30px;align-items:center;margin-top:clamp(26px,6vh,60px)}
+.pp h3{font-size:clamp(24px,2.4vw,34px)}.pp p{color:var(--mute);margin-top:4px}
+.ppb{display:grid;gap:14px}
+.ppb div{display:grid;grid-template-columns:44px minmax(0,1fr) 84px;gap:14px;align-items:center;color:var(--mute)}
+.ppb .t{height:16px;background:var(--line);border-radius:8px;overflow:hidden}
+.ppb .t i{display:block;height:100%;width:0;border-radius:8px;background:#7fa6c9;transition:width 1.6s cubic-bezier(.2,.7,.2,1) .3s}
+.ppb div:last-child .t i{background:var(--yel);transition-delay:1s}
+.on .ppb .t i{width:var(--w)}
+.ppb strong{font:800 26px "Inter Tight",Inter,system-ui,sans-serif;color:var(--ink);text-align:right}
+@media(max-width:800px){.track>div{width:78vw}.track{transform:translateX(calc(min(var(--s,0),3) * -1 * (78vw + 18px)))}.pp{grid-template-columns:1fr}}
+</style>
+<section class="scene" style="--n:5" data-t="The digital shift">
+<div class="stage">
+ <div class="head"><p class="kick">The digital shift</p><h2>Democratic participation and trust are shaped online</h2></div>
+ <div class="body">
+  <div class="trackw" data-b="0"><div class="track">
+   <div data-a="0"><h3>Information integrity</h3><p>59% of surveyed social media users distrust news and information. Response: UNESCO cooperation and media literacy.</p></div>
+   <div data-a="1"><h3>Online violence (Jordan 2024)</h3><p>45% of comments on posts containing electoral violence against women endorsed or encouraged it. Response: eMonitor+.</p></div>
+   <div data-a="2"><h3>Digital readiness and AI governance</h3><p>11 EMBs assessed; Jordan digital readiness pilot with INE Mexico; UNDP’s first AI and elections training.</p></div>
+   <div data-a="3"><h3>Global learning and South–South cooperation</h3><p>ASPIRE webinars evolved into the global AI in Elections Alliance. Global study: 53 EMBs, six regions.</p></div>
+  </div></div>
+  <div class="pp" data-b="4"><div><h3>Jordan pilot</h3><p>Average participant pre/post self-assessment scores</p></div><div class="ppb"><div>Pre<span class="t"><i style="--w:60.6%"></i></span><strong>60.6%</strong></div><div>Post<span class="t"><i style="--w:82.6%"></i></span><strong>82.6%</strong></div></div></div>
+ </div>
+ <p class="src">Sources: Arab Opinion Index 2025; IEC–UNDP Jordan eMonitor+ 2024; UNDP AI and elections/global landscape analysis 2026.</p>
+</div>
+</section>
+
+<!-- 11 eMONITOR -->
+<style>
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2.4vw,36px)}
+.stats>div{border-top:2px solid var(--yel);padding-top:12px}
+.stats .n{font:800 clamp(36px,4.6vw,64px)/1 "Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.03em;white-space:nowrap}
+.stats p{color:var(--mute);font-size:14px;margin-top:6px}
+.reg{display:flex;gap:3px;margin-top:clamp(18px,3.5vh,32px)}
+.reg div{background:rgba(159,182,204,.16);padding:9px 11px;font-size:13px;color:#cfdbe7;overflow:hidden;transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.reg div:first-child{background:var(--yel);color:#021a33}
+.reg b{display:block;font:800 20px "Inter Tight",Inter,system-ui,sans-serif}.reg span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.on .reg div{transform:none}.reg div:nth-child(2){transition-delay:.15s}.reg div:nth-child(3){transition-delay:.3s}.reg div:nth-child(4){transition-delay:.45s}.reg div:nth-child(5){transition-delay:.6s}
+.reglbl{font-size:14px;color:var(--mute);margin-top:8px}.reglbl b{color:var(--ink)}
+.emc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:clamp(18px,3.5vh,34px)}
+.emc h4{font:600 15px Inter;color:var(--yel);margin:0 0 6px}
+.emc .it{padding:9px 0;border-bottom:1px solid var(--line)}
+.emc .it b{display:block;font:700 17px "Inter Tight",Inter,system-ui,sans-serif}.emc .it span{color:var(--mute);font-size:15px}
+.close{margin-top:clamp(14px,3vh,26px);font:600 clamp(17px,1.7vw,22px) "Inter Tight",Inter,system-ui,sans-serif;color:var(--yel)}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.emc{grid-template-columns:1fr}}
+</style>
+<section class="scene" style="--n:3" data-t="eMonitor+">
+<div class="stage">
+ <div class="head"><p class="kick">Regional innovation, global application</p><h2>eMonitor+ is extending beyond elections</h2></div>
+ <div class="body">
+  <div data-b="0"><div class="stats">
+   <div><div class="n"><span data-c="33"></span></div><p>countries (14 in LAC)</p></div>
+   <div><div class="n"><span data-c="250000"></span>+</div><p>publications processed daily</p></div>
+   <div><div class="n"><span data-c="100"></span>+</div><p>reports in 2025</p></div>
+   <div><div class="n"><span data-c="60"></span>+</div><p>electoral processes supported</p></div>
+  </div></div>
+  <div data-b="1"><div class="reg"><div style="flex-grow:14"><b>14</b><span>Latin America and the Caribbean</span></div><div style="flex-grow:6"><b>6</b><span>Asia-Pacific</span></div><div style="flex-grow:5"><b>5</b><span>Arab States</span></div><div style="flex-grow:5"><b>5</b><span>Africa</span></div><div style="flex-grow:3"><b>3</b><span>Eastern Europe</span></div></div><p class="reglbl"><b>33 countries</b> by region, Dec 2025</p></div>
+  <div class="emc" data-b="2">
+   <div><h4>eMonitor+ · Global applications</h4><div class="it"><b>Institutional trust</b><span>Moldova, Bangladesh; Armenia’s parliament</span></div><div class="it"><b>Peacebuilding and dialogue</b><span>Caucasus, Mozambique</span></div><div class="it"><b>Online violence and information integrity</b><span>Mexico, Kenya, Chile and others</span></div></div>
+   <div><h4>eMonitor++ · Proposed next generation</h4><div class="it"><b>Online discourse + ACLED conflict-event data</b><span>Identify emerging risks and hotspots to inform development, prevention and response.</span></div><div class="it"><b>Parallel work</b><span>Consortium of Universities to create a pool of researchers to institutionalise data collection and analysis on online violence.</span></div></div>
+  </div>
+  <p class="close" data-b="2">Regionally generated evidence for national decisions and global learning</p>
+ </div>
+ <p class="src">Sources: UNDP Electoral Compass 2026 Kick-Off, p. 9 (Dec 2025 reach); eMonitor+ team (Dec 2026); proposed ASPIRE directions.</p>
+</div>
+</section>
+
+<!-- 12 LESSONS -->
+<style>
+#s-les .stage{background:var(--yel);color:#021a33;--mute:#4a4320;--line:rgba(2,26,51,.2)}
+#s-les .kick{color:#021a33;opacity:.75}
+.les{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,70px);align-items:center}
+.rn{font:800 clamp(120px,22vw,320px)/.8 "Inter Tight",Inter,system-ui,sans-serif;color:transparent;-webkit-text-stroke:2px #021a33;letter-spacing:-.04em}
+.les h3{font-size:clamp(34px,4.8vw,70px);font-weight:800;max-width:15ch}
+.les p{font-size:clamp(18px,1.8vw,24px);margin-top:20px;max-width:40ch;color:#1c2d3f}
+.lprog{display:flex;gap:10px;margin-top:clamp(20px,4vh,40px)}
+.lprog i{height:4px;flex:1;max-width:80px;background:rgba(2,26,51,.2);border-radius:2px;transition:background .4s}
+.lprog i.act{background:#021a33}
+@media(max-width:700px){.les{grid-template-columns:1fr}.rn{font-size:90px}}
+</style>
+<section class="scene" id="s-les" style="--n:4" data-t="Lessons">
+<div class="stage">
+ <div class="head"><p class="kick">Lessons for the next MENA strategy</p><h2>What twelve years of regional engagement have taught us</h2></div>
+ <div class="body stack">
+  <div class="les" data-o="0"><div class="rn">I</div><div><h3>Cooperation can outlast political disruption</h3><p>ArabEMBs sustains professional ties even when national elections stall.</p></div></div>
+  <div class="les" data-o="1"><div class="rn">II</div><div><h3>Reform needs ownership and leadership</h3><p>LAS institutionalised its EMB forum; Moroccan alumnae lead national replication.</p></div></div>
+  <div class="les" data-o="2"><div class="rn">III</div><div><h3>Technology is a governance issue</h3><p>Jordan’s AI pilot connects skills, institutional assessment and safeguards.</p></div></div>
+  <div class="les" data-o="3"><div class="rn">IV</div><div><h3>MENA is a source of solutions</h3><p>INE Mexico to Jordan; Academy and eMonitor+ knowledge flows both ways.</p></div></div>
+ </div>
+ <div class="lprog head"><i data-a="0"></i><i data-a="1"></i><i data-a="2"></i><i data-a="3"></i></div>
+ <p class="src" style="color:#2b3a49">Lessons from ASPIRE experience; consistent with UNDP’s 2026 global independent evaluation of electoral support.</p>
+</div>
+</section>
+
+<!-- 13 VALUE -->
+<style>
+.val{display:grid;grid-template-columns:minmax(0,1fr) clamp(180px,20vw,250px) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:center}
+.val .col{display:grid;gap:clamp(20px,5vh,48px)}
+.val h3{font-size:clamp(22px,2.2vw,30px);margin-bottom:8px}
+.val p{color:var(--mute)}
+.val .col>div{border-top:2px solid var(--line);padding-top:14px;transition:border-color .5s,opacity .9s,transform 1.1s,filter .9s}
+.val .col>div.act{border-color:var(--yel)}
+.hub{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;padding:26px;font:700 clamp(15px,1.4vw,19px)/1.3 "Inter Tight",Inter,system-ui,sans-serif;background:radial-gradient(circle,#0b5aa0,#063a6e);position:relative}
+.hub::before,.hub::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:1.5px solid rgba(254,204,2,.5);animation:rip 3s ease-out infinite}
+.hub::after{animation-delay:1.5s}
+@keyframes rip{from{transform:scale(.9);opacity:1}to{transform:scale(1.35);opacity:0}}
+@media(max-width:900px){.val{grid-template-columns:1fr}.hub{max-width:200px;margin:auto;order:-1}}
+</style>
+<section class="scene" style="--n:4" data-t="Value for Sweden">
+<div class="stage">
+ <div class="head"><p class="kick">The strategic value for Sweden</p><h2>Why continued investment in MENA matters to Sweden</h2></div>
+ <div class="body">
+  <div class="val">
+   <div class="col"><div class="left" data-b="0" data-a="0"><h3>Peace and stability</h3><p>Support regional dialogue, conflict-sensitive institutions and prevention in Europe’s neighbourhood.</p></div><div class="left" data-b="2" data-a="2"><h3>International credibility</h3><p>Sustain trusted partnerships and Sweden’s capacity to convene and influence through cooperation.</p></div></div>
+   <div class="hub zoom" data-b="0">Shared stability, democratic resilience and development effectiveness</div>
+   <div class="col"><div data-b="1" data-a="1"><h3>Democratic resilience</h3><p>Develop shared approaches to information integrity, online safety and responsible AI.</p></div><div data-b="3" data-a="3"><h3>Value for public funds</h3><p>Build on established institutions, regional expertise, reusable tools and complementary investment.</p></div></div>
+  </div>
+ </div>
+ <p class="src">Source: Sweden’s MENA regional development cooperation strategy 2024–2027, pp. 3, 5, 9–10; ASPIRE experience.</p>
+</div>
+</section>
+
+<!-- 14 DIRECTIONS -->
+<style>
+.dirs{display:grid;gap:0}
+.dirs>div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) 40px minmax(0,1.3fr);gap:18px;align-items:center;padding:clamp(10px,2vh,18px) 0;border-bottom:1px solid var(--line)}
+.dirs h3{font-size:clamp(18px,1.8vw,24px)}
+.dirs .fr{color:var(--mute);font-size:15px}
+.dirs .to{font-size:15px}.dirs .to em{display:block;font-style:normal;color:var(--yel);font-weight:600;margin-top:4px;font-size:14px}
+.dirs svg{width:40px;height:20px}.dirs path{stroke:var(--yel);stroke-width:2;fill:none;stroke-dasharray:44;stroke-dashoffset:44;transition:stroke-dashoffset .8s .6s}
+.dirs .on path{stroke-dashoffset:0}
+@media(max-width:800px){.dirs>div{grid-template-columns:1fr}.dirs svg{display:none}}
+</style>
+<section class="scene" style="--n:4" data-t="Investment directions">
+<div class="stage">
+ <div class="head"><p class="kick">Proposed investment directions</p><h2>Build on what Sweden has already enabled</h2></div>
+ <div class="body">
+  <div class="dirs">
+   <div class="left" data-b="0"><h3>Connected, accountable institutions</h3><span class="fr">ArabEMBs, LAS and ANNHRI</span><svg viewBox="0 0 40 20"><path d="M2 10h34M28 3l8 7-8 7"/></svg><span class="to">Connect institutions, municipalities and communities.<em>Aim: accountable governance and inclusive recovery.</em></span></div>
+   <div class="left" data-b="1"><h3>Women’s leadership and influence</h3><span class="fr">Academy</span><svg viewBox="0 0 40 20"><path d="M2 10h34M28 3l8 7-8 7"/></svg><span class="to">Levant edition in Jordan and alumnae-led national adaptations.<em>Aim: cross-sector leadership and women’s influence.</em></span></div>
+   <div class="left" data-b="2"><h3>Evidence for prevention and policy</h3><span class="fr">eMonitor+</span><svg viewBox="0 0 40 20"><path d="M2 10h34M28 3l8 7-8 7"/></svg><span class="to">eMonitor++ and university-led comparable online violence data.<em>Aim: risk-informed programming and evidence-based policy.</em></span></div>
+   <div class="left" data-b="3"><h3>Democratic governance in the AI era</h3><span class="fr">Jordan’s readiness pilot</span><svg viewBox="0 0 40 20"><path d="M2 10h34M28 3l8 7-8 7"/></svg><span class="to">Regional AI governance, digital readiness and safeguards.<em>Aim: responsible adoption and institutional resilience.</em></span></div>
+  </div>
+  <p class="band" data-b="3">Consolidate regional assets. Scale national results. Address emerging risks.</p>
+ </div>
+</div>
+</section>
+
+<!-- 15 EVIDENCE -->
+<style>
+#s-ev .stage{background:#f6f8fb;color:#021a33;--mute:#4f6277;--line:rgba(2,26,51,.14)}
+#s-ev .kick{color:var(--blue)}
+.ev>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:24px;padding:clamp(10px,2vh,18px) 0;border-bottom:1px solid var(--line);align-items:baseline}
+.ev strong{font:800 clamp(24px,3vw,42px)/1.05 "Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em}
+.ev strong em{font-style:normal;color:var(--blue)}
+.ev p{color:var(--mute);font-size:17px}
+@media(max-width:700px){.ev>div{grid-template-columns:1fr;gap:4px}}
+</style>
+<section class="scene" id="s-ev" style="--n:5" data-t="Evidence">
+<div class="stage">
+ <div class="head"><p class="kick">Evidence</p><h2>Regional and national results</h2></div>
+ <div class="body ev">
+  <div class="left" data-b="0"><strong><em data-c="12"></em> institutions</strong><p>ArabEMBs members; professional cooperation and regional ownership</p></div>
+  <div class="left" data-b="1"><strong><em><span data-c="1000"></span>+</em> / <em><span data-c="5000"></span>+</em></strong><p>Electoral practitioners / young people reached (cumulative, Phase III launch)</p></div>
+  <div class="left" data-b="2"><strong><em data-c="15"></em>+ countries</strong><p>Countries engaged in regional and national activities</p></div>
+  <div class="left" data-b="3"><strong>National application</strong><p>Morocco national Academy; Libya HNEC’s sustained eMonitor+ use in 2025</p></div>
+  <div class="left" data-b="4"><strong>Global contribution</strong><p>Global Academy and eMonitor+; regional AI pilot informs wider UNDP practice</p></div>
+ </div>
+ <p class="src">Sources: UNDP ASPIRE page; Phase III launch (2025); internal membership reporting. Reach is not a measure of democratic outcomes.</p>
+</div>
+</section>
+
+<!-- 16 MULTIPLIER -->
+<style>
+.mult{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
+.mult h2{margin-bottom:clamp(16px,3vh,28px)}
+.pt{padding:clamp(8px,1.6vh,14px) 0 clamp(8px,1.6vh,14px) 16px;border-left:3px solid var(--line);transition:border-color .5s,opacity .9s,transform 1.1s,filter .9s}
+.pt.act{border-color:var(--yel)}
+.pt b{display:block;font:700 clamp(17px,1.6vw,21px) "Inter Tight",Inter,system-ui,sans-serif}.pt span{color:var(--mute);font-size:15px}
+#rip{width:100%;max-height:66vh;aspect-ratio:1}
+#rip circle.r{fill:rgba(254,204,2,.05);stroke:var(--yel);stroke-width:1.5;transform-origin:200px 200px;transform:scale(0);opacity:0;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),opacity .8s}
+#rip circle.r.on{transform:scale(1);opacity:1}
+#rip text{font:600 13px Inter;fill:var(--ink);opacity:0;transition:opacity .8s .5s}#rip text.on{opacity:1}
+@media(max-width:860px){.mult{grid-template-columns:1fr}#rip{max-height:36vh}}
+</style>
+<section class="scene" style="--n:4" data-t="Multiplying value">
+<div class="stage">
+ <div class="body">
+  <div class="mult">
+   <div>
+    <h2>How Sweden’s investment multiplies value</h2>
+    <div class="pt left" data-b="0" data-a="0"><b>Sweden / Sida</b><span>Anchor financing: regional cooperation, Academy core capacity and eMonitor+ development.</span></div>
+    <div class="pt left" data-b="1" data-a="1"><b>Spain / AECID</b><span>Electoral Compass: eMonitor+, digital readiness and Academy editions.</span></div>
+    <div class="pt left" data-b="2" data-a="2"><b>Canada and other partners</b><span>Complementary participation, advocacy and technical cooperation.</span></div>
+    <div class="pt left" data-b="3" data-a="3"><b>National and regional partners</b><span>Staff, facilities, expertise, country-office resources and activity contributions.</span></div>
+    <p class="close" data-b="3">Complementary investment extends the reach of shared tools.</p>
+   </div>
+   <svg id="rip" viewBox="0 0 400 400" aria-hidden="true">
+    <circle class="r" data-r="3" cx="200" cy="200" r="190"/><circle class="r" data-r="2" cx="200" cy="200" r="145"/><circle class="r" data-r="1" cx="200" cy="200" r="100"/><circle class="r" data-r="0" cx="200" cy="200" r="55"/>
+    <circle cx="200" cy="200" r="26" fill="#fecc02"/><text class="on" x="200" y="205" text-anchor="middle" style="fill:#021a33">SE</text>
+    <text data-r="1" x="200" y="126" text-anchor="middle">Spain</text><text data-r="2" x="200" y="80" text-anchor="middle">Canada</text><text data-r="3" x="200" y="34" text-anchor="middle">National</text>
+   </svg>
+  </div>
+ </div>
+ <p class="src">Sources: ASPIRE reporting; UNDP Electoral Compass 2026 Kick-Off, pp. 9–11. Funding attribution to be confirmed.</p>
+</div>
+</section>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const scenes=$$('.scene');
+
+/* split headings into words */
+$$('h1,h2').forEach(h=>{let k=0;const wrap=node=>{[...node.childNodes].forEach(n=>{if(n.nodeType==3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(' ');return}const w=document.createElement('span');w.className='w';const i=document.createElement('span');i.textContent=t;i.style.transitionDelay=(k++*70+100)+'ms';w.append(i);f.append(w)});n.replaceWith(f)}else if(n.nodeType==1)wrap(n)})};wrap(h)});
+
+/* generated bits */
+$$('.dots').forEach(d=>{const p=+d.dataset.p;d.innerHTML=Array.from({length:100},(_,i)=>`<i class="${i<p?'f':''}" style="transition-delay:${(i<p?i*18:0)+300}ms"></i>`).join('')});
+$('#seats').innerHTML=Array.from({length:100},(_,i)=>`<b class="${i<16?'w':''}" style="transition-delay:${i<16?400+i*90:0}ms"></b>`).join('');
+[2014,2017,2020,2023,2026].forEach((y,i)=>$('#tl').insertAdjacentHTML('beforeend',`<div class="tk" style="left:${i*25}%"><span>${y}</span></div>`));
+
+/* counters */
+const fmt=(v,d)=>d?v.toFixed(d):Math.round(v).toLocaleString('en-US');
+$$('[data-c]').forEach(el=>el.textContent=fmt(0,+(el.dataset.d||0)));
+const count=el=>{if(el.dataset.done)return;el.dataset.done=1;const to=+el.dataset.c,d=+(el.dataset.d||0);if(reduce){el.textContent=fmt(to,d);return}const t0=performance.now();const st=t=>{const p=Math.min(1,(t-t0)/1500),e=1-Math.pow(1-p,3);el.textContent=fmt(to*e,d);if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
+
+/* nav */
+const rail=$('#rail'),ml=$('#mlist');
+rail.innerHTML=scenes.map((s,i)=>`<button data-i="${i}" aria-label="${s.dataset.t}" title="${s.dataset.t}"></button>`).join('');
+ml.innerHTML=scenes.map((s,i)=>`<li><a href="#" data-i="${i}">${s.dataset.t}</a></li>`).join('');
+const goScene=i=>{document.body.classList.remove('mo');scrollTo({top:scenes[i].offsetTop+2,behavior:reduce?'auto':'smooth'})};
+rail.addEventListener('click',e=>{const b=e.target.closest('button');if(b)goScene(+b.dataset.i)});
+ml.addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();goScene(+a.dataset.i)}});
+$('#mbtn').addEventListener('click',()=>document.body.classList.toggle('mo'));
+$('#menu').addEventListener('click',e=>{if(e.target.id=='menu')document.body.classList.remove('mo')});
+
+/* scene engine */
+const bar=$('#bar'),chapN=$('#chapN'),chapT=$('#chapT'),yr=$('#yr'),film=$('#film'),vid=$('#vid');
+let curScene=-1,tick=false;
+const frame=()=>{tick=false;const vh=innerHeight;let active=0;
+ scenes.forEach((s,i)=>{const r=s.getBoundingClientRect();const n=+getComputedStyle(s).getPropertyValue('--n')||1;
+  const dist=Math.max(1,r.height-vh);const t=Math.max(0,Math.min(1,-r.top/dist));
+  const st=Math.min(n-1,Math.floor(t*n*1.0001));
+  const live=r.top<vh*.65&&r.bottom>vh*.35;
+  if(live)active=i;
+  if(r.bottom<-vh||r.top>vh*2)return;
+  s.style.setProperty('--t',t.toFixed(4));s.style.setProperty('--s',st);
+  s.classList.toggle('live',live||s.classList.contains('live')&&r.top<vh);
+  if(s.dataset.st!=st||live){s.dataset.st=st;
+   $$('[data-b]',s).forEach(e=>e.classList.toggle('on',(live||r.top<vh*.65)&&st>=+e.dataset.b));
+   $$('[data-o]',s).forEach(e=>e.classList.toggle('on',(live||r.top<vh*.65)&&st==+e.dataset.o));
+   $$('[data-a]',s).forEach(e=>e.classList.toggle('act',st==+e.dataset.a));
+   $$('[data-r]',s).forEach(e=>e.classList.toggle('on',st>=+e.dataset.r&&r.top<vh*.65));
+   $$('.on [data-c]',s).forEach(count);
+  }
+  if(s.id=='s-film')yr.textContent=2014+Math.round(Math.min(1,t*1.8)*12);
+ });
+ if(active!==curScene){curScene=active;$$('button',rail).forEach((b,j)=>b.classList.toggle('on',j==active));chapN.textContent=String(active+1).padStart(2,'0');chapT.textContent=scenes[active].dataset.t}
+ const h=document.documentElement;bar.style.transform=`scaleX(${scrollY/(h.scrollHeight-vh)})`;
+ if(!vid.paused){const r=film.getBoundingClientRect();if(r.bottom<0||r.top>vh)vid.pause()}
+};
+const req=()=>{if(!tick){tick=true;requestAnimationFrame(frame)}};
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
+document.fonts&&document.fonts.ready.then(req);frame();setTimeout(frame,300);
+
+/* film */
+$('#play').addEventListener('click',()=>{film.classList.add('on');vid.controls=true;vid.play().catch(()=>{})});
+vid.addEventListener('play',()=>{film.classList.add('on');vid.controls=true});
+
+/* clicker / keys: one beat at a time */
+const beats=()=>{const vh=innerHeight,out=[];scenes.forEach(s=>{const n=+getComputedStyle(s).getPropertyValue('--n')||1,top=s.offsetTop,dist=s.offsetHeight-vh;for(let k=0;k<n;k++)out.push(Math.round(top+(n==1?0:(k+.12)/n*dist)))});return out};
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea,video'))return;if(e.key==' '&&e.target.closest('button'))return;
+ const B=beats(),y=scrollY;let to=null;
+ if(['PageDown','ArrowRight','ArrowDown',' '].includes(e.key)&&!e.shiftKey)to=B.find(b=>b>y+8);
+ if(['PageUp','ArrowLeft','ArrowUp'].includes(e.key)||(e.key==' '&&e.shiftKey))to=[...B].reverse().find(b=>b<y-8);
+ if(e.key=='Home')to=0;if(e.key=='End')to=B[B.length-1];if(e.key=='Escape')document.body.classList.remove('mo');
+ if(to!=null){e.preventDefault();scrollTo({top:to,behavior:reduce?'auto':'smooth'})}});
+
+/* cursor */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce){const c=$('#cur');let mx=-99,my=-99,x=-99,y=-99;
+ addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;c.style.opacity=1;c.classList.toggle('big',!!e.target.closest('button,a,video'))},{passive:true});
+ const lp=()=>{x+=(mx-x)*.18;y+=(my-y)*.18;c.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;requestAnimationFrame(lp)};lp()}
+}
+</script>
+</body>
+</html>
